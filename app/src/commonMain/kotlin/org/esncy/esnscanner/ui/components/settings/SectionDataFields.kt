@@ -39,9 +39,9 @@ import esnscanner.app.generated.resources.lock_open
 import esnscanner.app.generated.resources.qr_code_scanner
 import esnscanner.app.generated.resources.upload
 import kotlinx.serialization.json.Json
-import org.esncy.esnscanner.models.SectionData
-import org.esncy.esnscanner.models.SectionDataUIState
-import org.esncy.esnscanner.models.SectionDataViewModel
+import org.esncy.esnscanner.models.Settings
+import org.esncy.esnscanner.models.SettingsUIState
+import org.esncy.esnscanner.models.SettingsViewModel
 import org.esncy.esnscanner.ui.components.camera.CameraScanner
 import org.esncy.esnscanner.ui.components.camera.rememberCameraScannerState
 import org.esncy.esnscanner.ui.screens.CameraPermissionHandler
@@ -55,7 +55,7 @@ import qrgenerator.qrkitpainter.solidBrush
 fun SectionDataFields(
     modifier: Modifier = Modifier,
     onSave: (String, String, String, String) -> Unit,
-    viewModel: SectionDataViewModel
+    viewModel: SettingsViewModel
 ) {
     val uiState by viewModel.state.collectAsState()
 
@@ -71,8 +71,8 @@ fun SectionDataFields(
     val cameraState = rememberCameraScannerState()
 
     LaunchedEffect(uiState) {
-        if (uiState is SectionDataUIState.Success) {
-            val data = (uiState as SectionDataUIState.Success).result
+        if (uiState is SettingsUIState.Success) {
+            val data = (uiState as SettingsUIState.Success).result
 
             if (isDataLocked) {
                 sectionName.setTextAndPlaceCursorAtEnd(data.localSectionName)
@@ -141,8 +141,8 @@ fun SectionDataFields(
                                     for (barcode in barcodes) {
                                         try {
                                             val receivedConfig =
-                                                Json.decodeFromString<SectionData>(barcode)
-                                            viewModel.updateData(
+                                                Json.decodeFromString<Settings>(barcode)
+                                            viewModel.updateSettings(
                                                 receivedConfig.localSectionName,
                                                 receivedConfig.localSectionCode,
                                                 receivedConfig.localSectionDomain,
@@ -159,7 +159,7 @@ fun SectionDataFields(
                                 modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp))
                             )
                         } else {
-                            val currentConfig = (uiState as? SectionDataUIState.Success)?.result
+                            val currentConfig = (uiState as? SettingsUIState.Success)?.result
                             if (currentConfig == null) {
                                 Text("Failed to load configuration.")
                             } else {
@@ -232,9 +232,9 @@ fun SectionDataFields(
             )
         }
 
-        if (uiState is SectionDataUIState.Error) {
+        if (uiState is SettingsUIState.Error) {
             Text(
-                text = "Error saving: ${(uiState as SectionDataUIState.Error).error?.message}",
+                text = "Error saving: ${(uiState as SettingsUIState.Error).error?.message}",
                 color = MaterialTheme.colorScheme.error
             )
         }

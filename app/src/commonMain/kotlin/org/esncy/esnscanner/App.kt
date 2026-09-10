@@ -24,7 +24,7 @@ import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.models.AddViewModel
 import org.esncy.esnscanner.models.OnlineViewModel
 import org.esncy.esnscanner.models.ScanViewModel
-import org.esncy.esnscanner.models.SectionDataViewModel
+import org.esncy.esnscanner.models.SettingsViewModel
 import org.esncy.esnscanner.models.StatusViewModel
 import org.esncy.esnscanner.models.Statuses
 import org.esncy.esnscanner.models.TokenViewModel
@@ -51,7 +51,7 @@ expect fun getPlatformContext(): Any?
 @Composable
 fun App(
     updateViewModel: UpdateViewModel,
-    sectionDataViewModel: SectionDataViewModel,
+    settingsViewModel: SettingsViewModel,
     tokenViewModel: TokenViewModel,
     authLauncher: AuthLauncher? = null
 ) {
@@ -65,14 +65,14 @@ fun App(
 
     val viewModels = remember {
         ViewModels(
-            AddViewModel(sectionDataViewModel.dataFlow, clients),
-            StatusViewModel(sectionDataViewModel.dataFlow, Statuses.Blacklisted, clients),
-            StatusViewModel(sectionDataViewModel.dataFlow, Statuses.Delivered, clients),
-            OnlineViewModel(sectionDataViewModel.dataFlow, clients),
-            StatusViewModel(sectionDataViewModel.dataFlow, Statuses.Paid, clients),
-            StatusViewModel(sectionDataViewModel.dataFlow, Statuses.Issued, clients),
-            ScanViewModel(sectionDataViewModel.dataFlow, clients),
-            sectionDataViewModel,
+            AddViewModel(settingsViewModel.dataFlow, clients),
+            StatusViewModel(settingsViewModel.dataFlow, Statuses.Blacklisted, clients),
+            StatusViewModel(settingsViewModel.dataFlow, Statuses.Delivered, clients),
+            OnlineViewModel(settingsViewModel.dataFlow, clients),
+            StatusViewModel(settingsViewModel.dataFlow, Statuses.Paid, clients),
+            StatusViewModel(settingsViewModel.dataFlow, Statuses.Issued, clients),
+            ScanViewModel(settingsViewModel.dataFlow, clients),
+            settingsViewModel,
             tokenViewModel,
             updateViewModel
         )
@@ -210,12 +210,12 @@ fun ESNcardNavHost(
         }
         composable(route = Destinations.Register.spec.route) {
             RegisterScreen(
-                viewModels.sectionDataViewModel,
+                viewModels.settingsViewModel,
             )
         }
         composable(route = Destinations.Settings.spec.route) {
             SettingsScreen(
-                viewModels.sectionDataViewModel,
+                viewModels.settingsViewModel,
                 viewModels.tokenViewModel,
                 authLauncher
             )

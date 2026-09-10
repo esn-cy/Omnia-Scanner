@@ -12,8 +12,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.serialization.json.Json
-import org.esncy.esnscanner.models.SectionDataUIState
-import org.esncy.esnscanner.models.SectionDataViewModel
+import org.esncy.esnscanner.models.SettingsUIState
+import org.esncy.esnscanner.models.SettingsViewModel
 import qrgenerator.qrkitpainter.QrKitBrush
 import qrgenerator.qrkitpainter.QrKitColors
 import qrgenerator.qrkitpainter.rememberQrKitPainter
@@ -21,16 +21,16 @@ import qrgenerator.qrkitpainter.solidBrush
 
 @Composable
 fun RegisterScreen(
-    sectionDataViewModel: SectionDataViewModel
+    settingsViewModel: SettingsViewModel
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        val uiState by sectionDataViewModel.state.collectAsState()
+        val uiState by settingsViewModel.state.collectAsState()
 
-        val currentConfig = (uiState as? SectionDataUIState.Success)?.result
+        val currentConfig = (uiState as? SettingsUIState.Success)?.result
         if (currentConfig == null) {
             Text("Failed to load configuration.")
         } else {

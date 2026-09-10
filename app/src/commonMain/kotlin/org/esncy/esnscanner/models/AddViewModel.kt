@@ -24,18 +24,18 @@ data class AddResult(
 )
 
 class AddViewModel(
-    private val dataFlow: StateFlow<SectionData>,
+    private val dataFlow: StateFlow<Settings>,
     private val clients: KtorClients
 ) : ViewModel(), CameraViewModel<AddUIState> {
-    val sectionData: SectionData
+    val settings: Settings
         get() = dataFlow.value
 
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = sectionData.localSectionDomain,
-            spreadsheetID = sectionData.spreadsheetID,
+            sectionDomain = settings.localSectionDomain,
+            spreadsheetID = settings.spreadsheetID,
         )
 
     private val _state = MutableStateFlow<AddUIState>(AddUIState.Idle)

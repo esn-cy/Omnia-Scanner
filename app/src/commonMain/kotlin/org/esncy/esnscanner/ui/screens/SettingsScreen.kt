@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.esncy.esnscanner.models.SectionDataViewModel
+import org.esncy.esnscanner.models.SettingsViewModel
 import org.esncy.esnscanner.models.TokenViewModel
 import org.esncy.esnscanner.ui.components.AuthLauncher
 import org.esncy.esnscanner.ui.components.settings.AccountControls
@@ -17,7 +17,7 @@ import org.esncy.esnscanner.ui.components.settings.SectionDataFields
 
 @Composable
 fun SettingsScreen(
-    sectionDataViewModel: SectionDataViewModel,
+    settingsViewModel: SettingsViewModel,
     tokenViewModel: TokenViewModel,
     authLauncher: AuthLauncher
 ) {
@@ -34,14 +34,14 @@ fun SettingsScreen(
                        localSectionDomain,
                        spreadsheetID ->
 
-                sectionDataViewModel.updateData(
+                settingsViewModel.updateSettings(
                     localSectionName,
                     localSectionCode,
                     localSectionDomain,
                     spreadsheetID
                 )
             },
-            viewModel = sectionDataViewModel,
+            viewModel = settingsViewModel,
         )
         Spacer(Modifier.weight(1f))
         AccountControls(

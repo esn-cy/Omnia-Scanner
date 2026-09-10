@@ -93,18 +93,18 @@ enum class ScanTypes(
 }
 
 class ScanViewModel(
-    private val dataFlow: StateFlow<SectionData>,
+    private val dataFlow: StateFlow<Settings>,
     private val clients: KtorClients
 ) : ViewModel(), CameraViewModel<ScanUIState> {
-    val sectionData: SectionData
+    val settings: Settings
         get() = dataFlow.value
 
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = sectionData.localSectionDomain,
-            spreadsheetID = sectionData.spreadsheetID,
+            sectionDomain = settings.localSectionDomain,
+            spreadsheetID = settings.spreadsheetID,
         )
 
     lateinit var sections: List<Section>
@@ -170,7 +170,7 @@ class ScanViewModel(
                         internationalInfo?.sectionCode?.lowercase(),
                         existsLocally,
                         sections,
-                        sectionData
+                        settings
                     )
 
                     val expirationDate = getExpirationDate(
@@ -183,7 +183,7 @@ class ScanViewModel(
                     val lastScan = getOptionalDate(local?.lastScanDate)
                     val profileImage = local?.profileImageURL ?: "UNKNOWN"
                     var result =
-                        if (issuingSection == sectionData.localSectionName && !issuingSection.contains(
+                        if (issuingSection == settings.localSectionName && !issuingSection.contains(
                                 "(INCONSISTENT)"
                             )
                         ) {
@@ -250,7 +250,7 @@ class ScanViewModel(
                     }
 
                     val nationality = local.nationality
-                    val issuingSection = sectionData.localSectionName
+                    val issuingSection = settings.localSectionName
 
                     var expirationDate: String
                     var cardStatus: String

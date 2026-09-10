@@ -14,51 +14,51 @@ import kotlinx.serialization.Serializable
 import org.esncy.esnscanner.dataStore
 
 @Serializable
-data class SectionData(
+data class Settings(
     var localSectionName: String = "",
     var localSectionCode: String = "",
     var localSectionDomain: String = "",
     var spreadsheetID: String = ""
 )
 
-sealed interface SectionDataUIState {
-    data object Loading : SectionDataUIState
-    data class Success(val result: SectionData) : SectionDataUIState
-    data class Error(val error: Exception? = null) : SectionDataUIState
+sealed interface SettingsUIState {
+    data object Loading : SettingsUIState
+    data class Success(val result: Settings) : SettingsUIState
+    data class Error(val error: Exception? = null) : SettingsUIState
 }
 
-class SectionDataViewModel : ViewModel() {
+class SettingsViewModel : ViewModel() {
     private val KEY_LOCAL_SECTION_NAME = stringPreferencesKey("localSectionName")
     private val KEY_LOCAL_SECTION_CODE = stringPreferencesKey("localSectionCode")
     private val KEY_LOCAL_SECTION_DOMAIN = stringPreferencesKey("localSectionDomain")
     private val KEY_SPREADSHEET_ID = stringPreferencesKey("spreadsheetID")
 
-    val state: StateFlow<SectionDataUIState> = dataStore.data
+    val state: StateFlow<SettingsUIState> = dataStore.data
         .map { prefs ->
-            SectionData(
+            Settings(
                 localSectionName = prefs[KEY_LOCAL_SECTION_NAME] ?: "",
                 localSectionCode = prefs[KEY_LOCAL_SECTION_CODE] ?: "",
                 localSectionDomain = prefs[KEY_LOCAL_SECTION_DOMAIN] ?: "",
                 spreadsheetID = prefs[KEY_SPREADSHEET_ID] ?: ""
             )
         }
-        .map { SectionDataUIState.Success(it) as SectionDataUIState }
-        .catch { emit(SectionDataUIState.Error(it as Exception?)) }
+        .map { SettingsUIState.Success(it) as SettingsUIState }
+        .catch { emit(SettingsUIState.Error(it as Exception?)) }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = SectionDataUIState.Loading
+            initialValue = SettingsUIState.Loading
         )
 
-    val dataFlow: StateFlow<SectionData> = state
-        .map { (it as? SectionDataUIState.Success)?.result ?: SectionData() }
+    val dataFlow: StateFlow<Settings> = state
+        .map { (it as? SettingsUIState.Success)?.result ?: Settings() }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = SectionData()
+            initialValue = Settings()
         )
 
-    fun updateData(
+    fun updateSettings(
         localSectionName: String? = null,
         localSectionCode: String? = null,
         localSectionDomain: String? = null,

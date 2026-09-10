@@ -36,19 +36,19 @@ enum class Statuses {
 }
 
 class StatusViewModel(
-    private val dataFlow: StateFlow<SectionData>,
+    private val dataFlow: StateFlow<Settings>,
     val status: Statuses,
     private val clients: KtorClients
 ) : ViewModel(), CameraViewModel<StatusUIState> {
-    val sectionData: SectionData
+    val settings: Settings
         get() = dataFlow.value
 
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = sectionData.localSectionDomain,
-            spreadsheetID = sectionData.spreadsheetID,
+            sectionDomain = settings.localSectionDomain,
+            spreadsheetID = settings.spreadsheetID,
         )
 
     private val _state = MutableStateFlow<StatusUIState>(StatusUIState.Idle)

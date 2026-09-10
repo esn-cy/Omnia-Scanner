@@ -31,24 +31,24 @@ data class OnlineResult(
 )
 
 class OnlineViewModel(
-    private val dataFlow: StateFlow<SectionData>,
+    private val dataFlow: StateFlow<Settings>,
     private val clients: KtorClients
 ) : ViewModel() {
-    val sectionData: SectionData
+    val settings: Settings
         get() = dataFlow.value
 
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = sectionData.localSectionDomain,
-            spreadsheetID = sectionData.spreadsheetID,
+            sectionDomain = settings.localSectionDomain,
+            spreadsheetID = settings.spreadsheetID,
         )
 
     private val _state = MutableStateFlow<OnlineUIState>(OnlineUIState.Idle)
     val state = _state.asStateFlow()
 
-    private var lastTestedData: SectionData? = null
+    private var lastTestedData: Settings? = null
 
     init {
         viewModelScope.launch {
@@ -87,11 +87,11 @@ class OnlineViewModel(
         if (_state.value is OnlineUIState.Loading) return
 
         viewModelScope.launch {
-            performTest(sectionData)
+            performTest(settings)
         }
     }
 
-    private suspend fun performTest(sectionData: SectionData) {
+    private suspend fun performTest(settings: Settings) {
         _state.value = OnlineUIState.Loading
 
         val trace = Firebase.Trace("online_test_duration")
@@ -101,12 +101,12 @@ class OnlineViewModel(
         try {
             val results = withContext(Dispatchers.IO) {
                 val localDef = async {
-                    if (sectionData.localSectionDomain != "")
+                    if (settings.localSectionDomain != "")
                         apiService.localOnlineTest() else false
                 }
                 val interDef = async { apiService.internationalOnlineTest() }
                 val dataDef = async {
-                    if (sectionData.spreadsheetID != "")
+                    if (settings.spreadsheetID != "")
                         apiService.datasetOnlineTest() else false
                 }
 

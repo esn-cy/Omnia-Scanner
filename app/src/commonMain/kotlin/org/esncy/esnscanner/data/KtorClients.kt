@@ -51,7 +51,7 @@ class KtorClients(
                 refreshTokens {
                     try {
                         val response: TokenResponse = client.submitForm(
-                            url = "https://${tokenViewModel.sectionData.localSectionDomain}/oauth/token",
+                            url = "https://${tokenViewModel.settings.localSectionDomain}/oauth/token",
                             formParameters = Parameters.build {
                                 append("grant_type", "refresh_token")
                                 append("refresh_token", oldTokens?.refreshToken ?: "")

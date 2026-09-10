@@ -47,10 +47,10 @@ sealed interface AuthUIState {
 }
 
 class TokenViewModel(
-    private val sectionDataFlow: StateFlow<SectionData>
+    private val settingsFlow: StateFlow<Settings>
 ) : ViewModel() {
-    val sectionData: SectionData
-        get() = sectionDataFlow.value
+    val settings: Settings
+        get() = settingsFlow.value
 
     private val KEY_ACCESS_TOKEN = stringPreferencesKey("accessToken")
     private val KEY_REFRESH_TOKEN = stringPreferencesKey("refreshToken")
@@ -97,7 +97,7 @@ class TokenViewModel(
 
         _authState.value = AuthUIState.InProgress(verifier)
 
-        return "https://${sectionData.localSectionDomain}/oauth/authorize?" +
+        return "https://${settings.localSectionDomain}/oauth/authorize?" +
                 "response_type=code&" +
                 "client_id=45534e20-5363-616e-6572-204f41757468&" +
                 "scope=esn_scanner&" +
@@ -118,7 +118,7 @@ class TokenViewModel(
         viewModelScope.launch {
             try {
                 val response: TokenResponse = client.submitForm(
-                    url = "https://${sectionData.localSectionDomain}/oauth/token",
+                    url = "https://${settings.localSectionDomain}/oauth/token",
                     formParameters = Parameters.build {
                         append("grant_type", "authorization_code")
                         append("client_id", "45534e20-5363-616e-6572-204f41757468")

@@ -18,15 +18,15 @@ import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.esncy.esnscanner.models.SectionDataUIState
-import org.esncy.esnscanner.models.SectionDataViewModel
+import org.esncy.esnscanner.models.SettingsUIState
+import org.esncy.esnscanner.models.SettingsViewModel
 import org.esncy.esnscanner.models.TokenViewModel
 import org.esncy.esnscanner.models.UpdateViewModel
 import org.esncy.esnscanner.ui.components.AuthLauncher
 
 class MainActivity : ComponentActivity() {
     private val updateViewModel: UpdateViewModel by viewModels()
-    private val sectionDataViewModel: SectionDataViewModel by viewModels()
+    private val settingsViewModel: SettingsViewModel by viewModels()
 
     private lateinit var appUpdateManager: AppUpdateManager
     private lateinit var tokenViewModel: TokenViewModel
@@ -42,18 +42,18 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
 
-        tokenViewModel = TokenViewModel(sectionDataViewModel.dataFlow)
+        tokenViewModel = TokenViewModel(settingsViewModel.dataFlow)
 
         appUpdateManager = AppUpdateManagerFactory.create(this)
 
         splashScreen.setKeepOnScreenCondition {
-            sectionDataViewModel.state.value is SectionDataUIState.Loading
+            settingsViewModel.state.value is SettingsUIState.Loading
         }
 
         setContent {
             App(
                 updateViewModel,
-                sectionDataViewModel,
+                settingsViewModel,
                 tokenViewModel,
                 AuthLauncher(activity = this)
             )

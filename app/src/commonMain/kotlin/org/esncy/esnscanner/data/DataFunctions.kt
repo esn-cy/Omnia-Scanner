@@ -6,7 +6,7 @@ import kotlinx.datetime.format
 import kotlinx.datetime.format.Padding
 import kotlinx.datetime.format.char
 import kotlinx.datetime.plus
-import org.esncy.esnscanner.models.SectionData
+import org.esncy.esnscanner.models.Settings
 
 fun getCardStatus(internationalStatus: String?, existsLocally: Boolean): String {
     return when (internationalStatus) {
@@ -28,15 +28,15 @@ fun getIssuingSection(
     internationalSection: String?,
     existsLocally: Boolean,
     sections: List<Section>,
-    sectionData: SectionData
+    settings: Settings
 ): String {
     if (internationalSection == null)
         return "NOT REGISTERED"
 
     var issuingSection: String? = null
 
-    if (internationalSection == sectionData.localSectionCode) {
-        issuingSection = sectionData.localSectionName
+    if (internationalSection == settings.localSectionCode) {
+        issuingSection = settings.localSectionName
     } else {
         for (section in sections) {
             if (section.code == internationalSection) {
