@@ -31,36 +31,32 @@ data class OnlineResult(
 )
 
 class OnlineViewModel(
-    private val dataFlow: StateFlow<Settings>,
+    private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
 ) : ViewModel() {
-    val settings: Settings
-        get() = dataFlow.value
-
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = settings.localSectionDomain,
-            spreadsheetID = settings.spreadsheetID,
+            settingsDataFlow = settingsDataFlow
         )
 
     private val _state = MutableStateFlow<OnlineUIState>(OnlineUIState.Idle)
     val state = _state.asStateFlow()
 
-    private var lastTestedData: Settings? = null
+    private var lastTestedSettings: Settings? = null
 
     init {
         viewModelScope.launch {
-            dataFlow.collectLatest { data ->
-                val isDataChanged = data != lastTestedData
+            settingsDataFlow.collectLatest { settings ->
+                val isDataChanged = settings != lastTestedSettings
 
                 if (!isDataChanged && isCacheValid()) {
                     return@collectLatest
                 }
 
-                lastTestedData = data
-                performTest(data)
+                lastTestedSettings = settings
+                performTest()
             }
         }
     }
@@ -87,11 +83,11 @@ class OnlineViewModel(
         if (_state.value is OnlineUIState.Loading) return
 
         viewModelScope.launch {
-            performTest(settings)
+            performTest()
         }
     }
 
-    private suspend fun performTest(settings: Settings) {
+    private suspend fun performTest() {
         _state.value = OnlineUIState.Loading
 
         val trace = Firebase.Trace("online_test_duration")
@@ -101,13 +97,19 @@ class OnlineViewModel(
         try {
             val results = withContext(Dispatchers.IO) {
                 val localDef = async {
-                    if (settings.localSectionDomain != "")
-                        apiService.localOnlineTest() else false
+                    try {
+                        apiService.localOnlineTest()
+                    } catch (_: ConfigurationException) {
+                        false
+                    }
                 }
                 val interDef = async { apiService.internationalOnlineTest() }
                 val dataDef = async {
-                    if (settings.spreadsheetID != "")
-                        apiService.datasetOnlineTest() else false
+                    try {
+                        apiService.datasetOnlineTest()
+                    } catch (_: ConfigurationException) {
+                        false
+                    }
                 }
 
                 Triple(localDef.await(), interDef.await(), dataDef.await())

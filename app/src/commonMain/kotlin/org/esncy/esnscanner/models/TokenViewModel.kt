@@ -47,10 +47,10 @@ sealed interface AuthUIState {
 }
 
 class TokenViewModel(
-    private val settingsFlow: StateFlow<Settings>
+    private val settingsViewModel: SettingsViewModel
 ) : ViewModel() {
-    val settings: Settings
-        get() = settingsFlow.value
+    val settings: Settings?
+        get() = settingsViewModel.dataFlow.value
 
     private val KEY_ACCESS_TOKEN = stringPreferencesKey("accessToken")
     private val KEY_REFRESH_TOKEN = stringPreferencesKey("refreshToken")

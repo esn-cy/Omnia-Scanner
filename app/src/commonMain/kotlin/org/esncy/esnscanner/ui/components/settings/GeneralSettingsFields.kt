@@ -52,7 +52,7 @@ import qrgenerator.qrkitpainter.rememberQrKitPainter
 import qrgenerator.qrkitpainter.solidBrush
 
 @Composable
-fun SectionDataFields(
+fun GeneralSettingsFields(
     modifier: Modifier = Modifier,
     onSave: (String, String, String, String) -> Unit,
     viewModel: SettingsViewModel
@@ -75,10 +75,17 @@ fun SectionDataFields(
             val data = (uiState as SettingsUIState.Success).result
 
             if (isDataLocked) {
-                sectionName.setTextAndPlaceCursorAtEnd(data.localSectionName)
-                sectionCode.setTextAndPlaceCursorAtEnd(data.localSectionCode)
-                sectionDomain.setTextAndPlaceCursorAtEnd(data.localSectionDomain)
-                spreadsheetID.setTextAndPlaceCursorAtEnd(data.spreadsheetID)
+                sectionName.setTextAndPlaceCursorAtEnd(data.localSectionName ?: "")
+                sectionCode.setTextAndPlaceCursorAtEnd(data.localSectionCode ?: "")
+                sectionDomain.setTextAndPlaceCursorAtEnd(data.localSectionDomain ?: "")
+                spreadsheetID.setTextAndPlaceCursorAtEnd(data.spreadsheetID ?: "")
+            }
+        } else if (uiState is SettingsUIState.Unconfigured) {
+            if (isDataLocked) {
+                sectionName.setTextAndPlaceCursorAtEnd("")
+                sectionCode.setTextAndPlaceCursorAtEnd("")
+                sectionDomain.setTextAndPlaceCursorAtEnd("")
+                spreadsheetID.setTextAndPlaceCursorAtEnd("")
             }
         }
     }

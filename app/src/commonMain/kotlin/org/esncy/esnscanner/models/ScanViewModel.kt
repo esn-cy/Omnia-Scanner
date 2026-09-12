@@ -94,18 +94,17 @@ enum class ScanTypes(
 }
 
 class ScanViewModel(
-    private val dataFlow: StateFlow<Settings>,
+    private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
 ) : ViewModel(), CameraViewModel<ScanUIState> {
-    val settings: Settings
-        get() = dataFlow.value
+    val settings: Settings?
+        get() = settingsDataFlow.value
 
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = settings.localSectionDomain,
-            spreadsheetID = settings.spreadsheetID,
+            settingsDataFlow = settingsDataFlow
         )
 
     lateinit var sections: List<Section>
@@ -141,9 +140,18 @@ class ScanViewModel(
         val currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
         val epochDate =
             LocalDate(currentDate.year, currentDate.month, currentDate.day).toEpochDays()
-        
+
         viewModelScope.launch {
-            val localInfo = apiService.getLocalInfo(identifier)
+            val localInfo = try {
+                apiService.getLocalInfo(identifier)
+            } catch (e: ConfigurationException) {
+                if (type == ScanTypes.ESNcard) {
+                    null
+                } else {
+                    _state.value = ScanUIState.Error(e.message, scannedString)
+                    return@launch
+                }
+            }
 
             if (localInfo?.name == "BLACKLISTED" && localInfo.surname == "BLACKLISTED") {
                 _state.value = ScanUIState.Error("Blacklisted", identifier)
@@ -157,7 +165,11 @@ class ScanViewModel(
                 ScanTypes.ESNcard -> {
                     val local = localInfo as? LocalPassResponse?
                     val internationalInfo = apiService.getInternationalInfo(identifier)
-                    val datasetInfo = apiService.getDatasetInfo(identifier)
+                    val datasetInfo = try {
+                        apiService.getDatasetInfo(identifier)
+                    } catch (_: ConfigurationException) {
+                        null
+                    }
 
                     val existsLocally = datasetInfo != null || local != null
 
@@ -184,7 +196,7 @@ class ScanViewModel(
                     val lastScan = getOptionalDate(local?.lastScanDate)
                     val profileImage = local?.profileImageURL ?: "UNKNOWN"
                     var result =
-                        if (issuingSection == settings.localSectionName && !issuingSection.contains(
+                        if (issuingSection == settings?.localSectionName && !issuingSection.contains(
                                 "(INCONSISTENT)"
                             )
                         ) {
@@ -251,7 +263,7 @@ class ScanViewModel(
                     }
 
                     val nationality = local.nationality
-                    val issuingSection = settings.localSectionName
+                    val issuingSection = settings?.localSectionName
 
                     var expirationDate: String
                     var cardStatus: String
@@ -292,7 +304,7 @@ class ScanViewModel(
                         nationality = nationality,
                         lastScanDate = lastScan,
                         cardStatus = cardStatus,
-                        issuingSection = issuingSection,
+                        issuingSection = issuingSection ?: "This Section",
                         expirationDate = expirationDate,
                         profileImageURL = profileImage,
                         result = result,

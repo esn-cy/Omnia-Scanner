@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
 
         super.onCreate(savedInstanceState)
 
-        tokenViewModel = TokenViewModel(settingsViewModel.dataFlow)
+        tokenViewModel = TokenViewModel(settingsViewModel)
 
         appUpdateManager = AppUpdateManagerFactory.create(this)
 

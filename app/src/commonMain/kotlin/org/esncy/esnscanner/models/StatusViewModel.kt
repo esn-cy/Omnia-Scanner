@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
+import org.esncy.esnscanner.exceptions.ConfigurationException
 import org.esncy.esnscanner.ui.screens.CameraViewModel
 
 sealed interface StatusUIState {
@@ -36,19 +37,15 @@ enum class Statuses {
 }
 
 class StatusViewModel(
-    private val dataFlow: StateFlow<Settings>,
+    private val settingsDataFlow: StateFlow<Settings?>,
     val status: Statuses,
     private val clients: KtorClients
 ) : ViewModel(), CameraViewModel<StatusUIState> {
-    val settings: Settings
-        get() = dataFlow.value
-
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = settings.localSectionDomain,
-            spreadsheetID = settings.spreadsheetID,
+            settingsDataFlow = settingsDataFlow
         )
 
     private val _state = MutableStateFlow<StatusUIState>(StatusUIState.Idle)
@@ -106,7 +103,12 @@ class StatusViewModel(
 
     fun updateStatus(identifier: String, lastScan: String) {
         viewModelScope.launch {
-            val statusResponse = apiService.updateStatus(identifier, status.name)
+            val statusResponse = try {
+                apiService.updateStatus(identifier, status.name)
+            } catch (e: ConfigurationException) {
+                _state.value = StatusUIState.Error(e.message, "")
+                return@launch
+            }
             if (statusResponse == null) {
                 _state.value = StatusUIState.Error("Unknown Error", lastScan)
                 return@launch

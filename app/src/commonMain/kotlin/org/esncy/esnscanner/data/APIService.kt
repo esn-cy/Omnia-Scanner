@@ -7,6 +7,9 @@ import io.ktor.client.request.get
 import io.ktor.client.request.head
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
+import kotlinx.coroutines.flow.StateFlow
+import org.esncy.esnscanner.exceptions.ConfigurationException
+import org.esncy.esnscanner.models.Settings
 
 val datasetRegex =
     Regex("\\{\"v\":\"Date\\(\\d\\d\\d\\d,\\d\\d?,\\d\\d?\\)\",\"f\":\"(\\d\\d?/\\d\\d?/\\d\\d\\d\\d)\"\\},\\{\"v\":\"(.*?)\"\\},\\{\"v\":\"(.*?)\"\\},\\{\"v\":\"(.*?)\"\\},\\{\"v\":\"(.*?)\"\\},\\{\"v\":\"(.*?)\"\\},\\{\"v\":\"(.*?)\"\\},\\{\"v\":[\\d.]*?,\"f\":\"([\\d.]*?)\"\\}")
@@ -14,12 +17,19 @@ val datasetRegex =
 class APIService(
     private val publicClient: HttpClient,
     private val privateClient: HttpClient,
-    private val sectionDomain: String,
-    private val spreadsheetID: String
+    private val settingsDataFlow: StateFlow<Settings?>
 ) {
+    val settings: Settings?
+        get() = settingsDataFlow.value
+
     suspend fun getLocalInfo(lookupString: String): LocalResponse? {
+        if (settings?.localSectionDomain.isNullOrEmpty()) {
+            throw ConfigurationException(listOf("Section Domain"))
+        }
+
         try {
-            val response = privateClient.post("https://$sectionDomain/api/memberships/scan") {
+            val response =
+                privateClient.post("https://${settings!!.localSectionDomain}/api/memberships/scan") {
                 setBody("{\"card\": \"$lookupString\"}")
             }
             if (response.status.value != 200)
@@ -44,9 +54,13 @@ class APIService(
     }
 
     suspend fun getDatasetInfo(cardNumber: String): DatasetResponse? {
+        if (settings?.spreadsheetID.isNullOrEmpty()) {
+            throw ConfigurationException(listOf("Spreadsheet ID"))
+        }
+
         try {
             val body: String =
-                publicClient.get("https://docs.google.com/spreadsheets/d/$spreadsheetID/gviz/tq?tq=SELECT A, B, C, D, E, F, G, H WHERE C = '$cardNumber'&sheet=Data&tqx=out:json")
+                publicClient.get("https://docs.google.com/spreadsheets/d/${settings!!.spreadsheetID}/gviz/tq?tq=SELECT A, B, C, D, E, F, G, H WHERE C = '$cardNumber'&sheet=Data&tqx=out:json")
                     .body()
             val match = datasetRegex.find(body) ?: return null
             return DatasetResponse(
@@ -65,8 +79,13 @@ class APIService(
     }
 
     suspend fun addCard(cardNumber: String): AddCardResponse? {
+        if (settings?.localSectionDomain.isNullOrEmpty()) {
+            throw ConfigurationException(listOf("Section Domain"))
+        }
+
         try {
-            val response = privateClient.post("https://esncy.org/api/memberships/add") {
+            val response =
+                privateClient.post("https://${settings!!.localSectionDomain}/api/memberships/add") {
                 setBody("{\"card\": \"$cardNumber\"}")
             }
             if (response.status.value != 200)
@@ -78,8 +97,13 @@ class APIService(
     }
 
     suspend fun updateStatus(cardNumber: String, status: String): StatusResponse? {
+        if (settings?.localSectionDomain.isNullOrEmpty()) {
+            throw ConfigurationException(listOf("Section Domain"))
+        }
+
         try {
-            val response = privateClient.post("https://esncy.org/api/memberships/status") {
+            val response =
+                privateClient.post("https://${settings!!.localSectionDomain}/api/memberships/status") {
                 setBody("{\"card\": \"$cardNumber\",\"status\": \"${status}\"}")
             }
             return response.body()
@@ -89,8 +113,13 @@ class APIService(
     }
 
     suspend fun localOnlineTest(): Boolean {
+        if (settings?.localSectionDomain.isNullOrEmpty()) {
+            throw ConfigurationException(listOf("Section Domain"))
+        }
+
         try {
-            val response = privateClient.get("https://$sectionDomain/api/memberships/online") {
+            val response =
+                privateClient.get("https://${settings!!.localSectionDomain}/api/memberships/online") {
                 timeout {
                     requestTimeoutMillis = 500
                 }
@@ -115,9 +144,13 @@ class APIService(
     }
 
     suspend fun datasetOnlineTest(): Boolean {
+        if (settings?.spreadsheetID.isNullOrEmpty()) {
+            throw ConfigurationException(listOf("Spreadsheet ID"))
+        }
+
         try {
             val response =
-                publicClient.head("https://docs.google.com/spreadsheets/d/$spreadsheetID/gviz/tq?tq=SELECT A, B, C, D, E, F, G, H WHERE C = ''&sheet=Data&tqx=out:json") {
+                publicClient.head("https://docs.google.com/spreadsheets/d/${settings!!.spreadsheetID}/gviz/tq?tq=SELECT A, B, C, D, E, F, G, H WHERE C = ''&sheet=Data&tqx=out:json") {
                     timeout {
                         requestTimeoutMillis = 500
                     }

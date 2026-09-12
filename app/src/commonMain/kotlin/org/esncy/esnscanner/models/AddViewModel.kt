@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import org.esncy.esnscanner.Firebase
 import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
+import org.esncy.esnscanner.exceptions.ConfigurationException
 import org.esncy.esnscanner.ui.screens.CameraViewModel
 
 sealed interface AddUIState {
@@ -24,18 +25,14 @@ data class AddResult(
 )
 
 class AddViewModel(
-    private val dataFlow: StateFlow<Settings>,
+    private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
 ) : ViewModel(), CameraViewModel<AddUIState> {
-    val settings: Settings
-        get() = dataFlow.value
-
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
             privateClient = clients.privateClient,
-            sectionDomain = settings.localSectionDomain,
-            spreadsheetID = settings.spreadsheetID,
+            settingsDataFlow = settingsDataFlow
         )
 
     private val _state = MutableStateFlow<AddUIState>(AddUIState.Idle)
@@ -60,7 +57,12 @@ class AddViewModel(
         }
 
         viewModelScope.launch {
-            val addResponse = apiService.addCard(identifier)
+            val addResponse = try {
+                apiService.addCard(identifier)
+            } catch (e: ConfigurationException) {
+                _state.value = AddUIState.Error(e.message, "")
+                return@launch
+            }
             if (addResponse == null) {
                 _state.value = AddUIState.Error("Unknown Error", scannedString)
                 return@launch

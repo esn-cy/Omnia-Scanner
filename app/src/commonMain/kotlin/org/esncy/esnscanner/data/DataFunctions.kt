@@ -28,15 +28,15 @@ fun getIssuingSection(
     internationalSection: String?,
     existsLocally: Boolean,
     sections: List<Section>,
-    settings: Settings
+    settings: Settings?
 ): String {
     if (internationalSection == null)
         return "NOT REGISTERED"
 
     var issuingSection: String? = null
 
-    if (internationalSection == settings.localSectionCode) {
-        issuingSection = settings.localSectionName
+    if (internationalSection == settings?.localSectionCode) {
+        issuingSection = settings.localSectionName ?: "This Section"
     } else {
         for (section in sections) {
             if (section.code == internationalSection) {
