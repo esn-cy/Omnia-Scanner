@@ -31,8 +31,8 @@ fun AccountControls(
     Column(
         modifier = modifier
     ) {
-        if (uiState is TokenUIState.Success && (uiState as TokenUIState.Success).result.access != "") {
-            val name = (uiState as TokenUIState.Success).result.name
+        if (uiState is TokenUIState.LoggedIn) {
+            val name = (uiState as TokenUIState.LoggedIn).token.name
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(16.dp, 0.dp),
                 shape = RoundedCornerShape(16.dp),
@@ -49,14 +49,14 @@ fun AccountControls(
             onClick = {
                 when (uiState) {
                     TokenUIState.Loading -> {}
-                    is TokenUIState.Success -> {
-                        if ((uiState as TokenUIState.Success).result.access == "") {
-                            val url = viewModel.startLogin()
-                            authLauncher.launchBrowser(url)
-                        } else
-                            viewModel.logout()
+                    is TokenUIState.LoggedIn -> {
+                        viewModel.logout()
                     }
 
+                    TokenUIState.LoggedOut -> {
+                        val url = viewModel.startLogin()
+                        authLauncher.launchBrowser(url)
+                    }
                     is TokenUIState.Error -> {}
                 }
             },
@@ -65,13 +65,8 @@ fun AccountControls(
         ) {
             val buttonText = when (uiState) {
                 TokenUIState.Loading -> "Loading..."
-                is TokenUIState.Success -> {
-                    if ((uiState as TokenUIState.Success).result.access == "")
-                        "Login"
-                    else
-                        "Logout"
-                }
-
+                is TokenUIState.LoggedIn -> "Logout"
+                TokenUIState.LoggedOut -> "Login"
                 is TokenUIState.Error -> "ERROR"
             }
             Text(

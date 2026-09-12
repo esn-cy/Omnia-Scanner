@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.ktor.client.call.body
+import io.ktor.client.plugins.auth.clearAuthTokens
 import io.ktor.client.request.forms.submitForm
 import io.ktor.http.Parameters
 import io.ktor.utils.io.core.toByteArray
@@ -14,6 +15,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -27,15 +30,16 @@ import org.kotlincrypto.random.CryptoRand
 import kotlin.io.encoding.Base64
 
 data class Token(
-    val access: String = "",
-    val refresh: String = "",
+    val access: String,
+    val refresh: String,
     val permissions: List<String> = emptyList(),
     val name: String = ""
 )
 
 sealed interface TokenUIState {
     data object Loading : TokenUIState
-    data class Success(val result: Token) : TokenUIState
+    data object LoggedOut : TokenUIState
+    data class LoggedIn(val token: Token) : TokenUIState
     data class Error(val error: Exception? = null) : TokenUIState
 }
 
@@ -60,14 +64,22 @@ class TokenViewModel(
 
     val state: StateFlow<TokenUIState> = dataStore.data
         .map { prefs ->
-            Token(
-                access = prefs[KEY_ACCESS_TOKEN] ?: "",
-                refresh = prefs[KEY_REFRESH_TOKEN] ?: "",
-                permissions = prefs[KEY_PERMISSIONS]?.toList() ?: emptyList(),
-                name = prefs[KEY_NAME_OF_USER] ?: ""
-            )
+            val accessToken = prefs[KEY_ACCESS_TOKEN]
+            val refreshToken = prefs[KEY_REFRESH_TOKEN]
+
+            if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
+                TokenUIState.LoggedOut
+            } else {
+                TokenUIState.LoggedIn(
+                    Token(
+                        access = accessToken,
+                        refresh = refreshToken,
+                        permissions = prefs[KEY_PERMISSIONS]?.toList() ?: emptyList(),
+                        name = prefs[KEY_NAME_OF_USER] ?: ""
+                    )
+                )
+            }
         }
-        .map { TokenUIState.Success(it) as TokenUIState }
         .catch { emit(TokenUIState.Error(it as Exception?)) }
         .stateIn(
             scope = viewModelScope,
@@ -78,13 +90,24 @@ class TokenViewModel(
     private val _authState = MutableStateFlow<AuthUIState>(AuthUIState.Idle)
     val authState = _authState.asStateFlow()
 
-    val dataFlow: StateFlow<Token> = state
-        .map { (it as? TokenUIState.Success)?.result ?: Token() }
+    val dataFlow: StateFlow<Token?> = state
+        .map { (it as? TokenUIState.LoggedIn)?.token }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = Token()
+            initialValue = null
         )
+
+    init {
+        viewModelScope.launch {
+            settingsViewModel.state
+                .filterIsInstance<SettingsUIState.Success>()
+                .first { it.result.localSectionDomain.isNullOrEmpty() }
+                .also {
+                    logout()
+                }
+        }
+    }
 
     fun startLogin(): String {
         val verifier = Base64.UrlSafe
@@ -97,7 +120,7 @@ class TokenViewModel(
 
         _authState.value = AuthUIState.InProgress(verifier)
 
-        return "https://${settings.localSectionDomain}/oauth/authorize?" +
+        return "https://${settings!!.localSectionDomain}/oauth/authorize?" +
                 "response_type=code&" +
                 "client_id=45534e20-5363-616e-6572-204f41757468&" +
                 "scope=esn_scanner&" +
@@ -118,7 +141,7 @@ class TokenViewModel(
         viewModelScope.launch {
             try {
                 val response: TokenResponse = client.submitForm(
-                    url = "https://${settings.localSectionDomain}/oauth/token",
+                    url = "https://${settings!!.localSectionDomain}/oauth/token",
                     formParameters = Parameters.build {
                         append("grant_type", "authorization_code")
                         append("client_id", "45534e20-5363-616e-6572-204f41757468")
@@ -136,8 +159,9 @@ class TokenViewModel(
                         payload.permissions.toSet(),
                         payload.name
                     )
-
                 }
+
+                client.clearAuthTokens()
 
                 _authState.value = AuthUIState.Idle
             } catch (_: Exception) {

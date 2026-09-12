@@ -52,7 +52,7 @@ fun NavigationRail(
                 for (destination in Destinations.entries) {
                     if (destination.spec.permission != null && destination.spec.enabledCondition == "isLocalOnline") {
                         val userPermissions =
-                            (tokenState as? TokenUIState.Success)?.result?.permissions
+                            (tokenState as? TokenUIState.LoggedIn)?.token?.permissions
                         if (userPermissions != null) {
                             if (!userPermissions.contains(destination.spec.permission))
                                 continue

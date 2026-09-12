@@ -27,6 +27,7 @@ class KtorClients(
             })
         }
     }
+
     val privateClient = HttpClient(engine) {
         install(ContentNegotiation) {
             json(Json {
@@ -39,9 +40,9 @@ class KtorClients(
         install(Auth) {
             bearer {
                 loadTokens {
-                    val accessToken = tokenViewModel.dataFlow.value.access
-                    val refreshToken = tokenViewModel.dataFlow.value.refresh
-                    if (accessToken != "" && refreshToken != "") {
+                    val accessToken = tokenViewModel.dataFlow.value?.access
+                    val refreshToken = tokenViewModel.dataFlow.value?.refresh
+                    if (!accessToken.isNullOrEmpty() && !refreshToken.isNullOrEmpty()) {
                         BearerTokens(accessToken, refreshToken)
                     } else {
                         null
@@ -50,30 +51,41 @@ class KtorClients(
 
                 refreshTokens {
                     try {
-                        val response: TokenResponse = client.submitForm(
-                            url = "https://${tokenViewModel.settings.localSectionDomain}/oauth/token",
+                        if (tokenViewModel.settings?.localSectionDomain.isNullOrEmpty()) {
+                            return@refreshTokens null
+                        }
+
+                        val response = client.submitForm(
+                            url = "https://${tokenViewModel.settings!!.localSectionDomain}/oauth/token",
                             formParameters = Parameters.build {
                                 append("grant_type", "refresh_token")
                                 append("refresh_token", oldTokens?.refreshToken ?: "")
                                 append("client_id", "45534e20-5363-616e-6572-204f41757468")
                             }
-                        ) { markAsRefreshTokenRequest() }.body()
+                        ) { markAsRefreshTokenRequest() }
 
-                        val payload = tokenViewModel.decodePayload(response.accessToken)
+                        if (response.status.value == 400 || response.status.value == 401) {
+                            tokenViewModel.logout()
+                            return@refreshTokens null
+                        }
+
+                        val responseBody: TokenResponse = response.body()
+
+                        val payload = tokenViewModel.decodePayload(responseBody.accessToken)
                         if (payload != null) {
                             tokenViewModel.updateTokens(
-                                response.accessToken,
-                                response.refreshToken,
+                                responseBody.accessToken,
+                                responseBody.refreshToken,
                                 payload.permissions.toSet(),
                                 payload.name
                             )
                         } else {
                             tokenViewModel.updateTokens(
-                                response.accessToken,
-                                response.refreshToken
+                                responseBody.accessToken,
+                                responseBody.refreshToken
                             )
                         }
-                        BearerTokens(response.accessToken, response.refreshToken)
+                        BearerTokens(responseBody.accessToken, responseBody.refreshToken)
                     } catch (e: Exception) {
                         throw e
                     }
