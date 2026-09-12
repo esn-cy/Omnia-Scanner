@@ -30,13 +30,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import esnscanner.app.generated.resources.Res
-import esnscanner.app.generated.resources.flash_off_filled
-import esnscanner.app.generated.resources.flash_on_filled
-import esnscanner.app.generated.resources.report_outlined
 import kotlinx.coroutines.flow.StateFlow
 import org.esncy.esnscanner.models.StatusUIState
 import org.esncy.esnscanner.models.StatusViewModel
+import org.esncy.esnscanner.resources.common.Res
+import org.esncy.esnscanner.resources.common.flash_off_filled
+import org.esncy.esnscanner.resources.common.flash_on_filled
+import org.esncy.esnscanner.resources.common.report_outlined
 import org.esncy.esnscanner.ui.components.camera.CameraScanner
 import org.esncy.esnscanner.ui.components.camera.rememberCameraScannerState
 import org.esncy.esnscanner.ui.theme.ESNCyan

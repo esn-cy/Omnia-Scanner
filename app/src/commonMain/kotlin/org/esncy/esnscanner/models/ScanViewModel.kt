@@ -2,7 +2,6 @@ package org.esncy.esnscanner.models
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import esnscanner.app.generated.resources.Res
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,6 +23,8 @@ import org.esncy.esnscanner.data.getCardStatus
 import org.esncy.esnscanner.data.getExpirationDate
 import org.esncy.esnscanner.data.getIssuingSection
 import org.esncy.esnscanner.data.getOptionalDate
+import org.esncy.esnscanner.exceptions.ConfigurationException
+import org.esncy.esnscanner.resources.common.Res
 import org.esncy.esnscanner.ui.screens.CameraViewModel
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime

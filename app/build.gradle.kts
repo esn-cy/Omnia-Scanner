@@ -12,6 +12,8 @@ plugins {
     alias(libs.plugins.kotlin.cocoapods)
 }
 
+group = libs.versions.packageName.get()
+
 kotlin {
     jvmToolchain(libs.versions.java.get().toInt())
 
@@ -142,6 +144,11 @@ kotlin {
             implementation(libs.ktor.client.darwin)
         }
     }
+}
+
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "org.esncy.esnscanner.resources.common"
 }
 
 tasks.register("generateVersionXcconfig") {

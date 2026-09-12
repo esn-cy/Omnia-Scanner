@@ -1,24 +1,24 @@
 package org.esncy.esnscanner.ui
 
-import esnscanner.app.generated.resources.Res
-import esnscanner.app.generated.resources.add_card_filled
-import esnscanner.app.generated.resources.add_card_outlined
-import esnscanner.app.generated.resources.block_filled
-import esnscanner.app.generated.resources.block_outlined
-import esnscanner.app.generated.resources.camera_filled
-import esnscanner.app.generated.resources.camera_outlined
-import esnscanner.app.generated.resources.contract_edit_filled
-import esnscanner.app.generated.resources.contract_edit_outlined
-import esnscanner.app.generated.resources.edit_filled
-import esnscanner.app.generated.resources.edit_outlined
-import esnscanner.app.generated.resources.hand_package_filled
-import esnscanner.app.generated.resources.hand_package_outlined
-import esnscanner.app.generated.resources.home_filled
-import esnscanner.app.generated.resources.home_outlined
-import esnscanner.app.generated.resources.paid_filled
-import esnscanner.app.generated.resources.paid_outlined
-import esnscanner.app.generated.resources.settings_filled
-import esnscanner.app.generated.resources.settings_outlined
+import org.esncy.esnscanner.resources.common.Res
+import org.esncy.esnscanner.resources.common.add_card_filled
+import org.esncy.esnscanner.resources.common.add_card_outlined
+import org.esncy.esnscanner.resources.common.block_filled
+import org.esncy.esnscanner.resources.common.block_outlined
+import org.esncy.esnscanner.resources.common.camera_filled
+import org.esncy.esnscanner.resources.common.camera_outlined
+import org.esncy.esnscanner.resources.common.contract_edit_filled
+import org.esncy.esnscanner.resources.common.contract_edit_outlined
+import org.esncy.esnscanner.resources.common.edit_filled
+import org.esncy.esnscanner.resources.common.edit_outlined
+import org.esncy.esnscanner.resources.common.hand_package_filled
+import org.esncy.esnscanner.resources.common.hand_package_outlined
+import org.esncy.esnscanner.resources.common.home_filled
+import org.esncy.esnscanner.resources.common.home_outlined
+import org.esncy.esnscanner.resources.common.paid_filled
+import org.esncy.esnscanner.resources.common.paid_outlined
+import org.esncy.esnscanner.resources.common.settings_filled
+import org.esncy.esnscanner.resources.common.settings_outlined
 import org.jetbrains.compose.resources.DrawableResource
 
 data class Destination(
