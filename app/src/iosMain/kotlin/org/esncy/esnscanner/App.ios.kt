@@ -1,6 +1,5 @@
 package org.esncy.esnscanner
 
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import coil3.PlatformContext
@@ -15,6 +14,3 @@ fun MainViewController() = ComposeUIViewController {
 
     App(updateViewModel, sectionDataViewModel, tokenViewModel, null)
 }
-
-@Composable
-actual fun getPlatformContext(): Any? = PlatformContext.INSTANCE

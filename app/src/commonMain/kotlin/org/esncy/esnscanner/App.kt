@@ -46,9 +46,6 @@ import org.esncy.esnscanner.ui.screens.SettingsScreen
 import org.esncy.esnscanner.ui.theme.ESNScannerAppTheme
 
 @Composable
-expect fun getPlatformContext(): Any?
-
-@Composable
 fun App(
     updateViewModel: UpdateViewModel,
     settingsViewModel: SettingsViewModel,
