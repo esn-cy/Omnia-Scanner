@@ -246,7 +246,7 @@ data class ColorFamily(
 )
 
 @Composable
-fun ESNScannerAppTheme(
+fun OmniaScannerAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {

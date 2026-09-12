@@ -1,10 +1,11 @@
-# Privacy Policy for ESN Scanner
+# Privacy Policy for Omnia Scanner
 
 **Effective Date:** December 26, 2025
 
 ## 1. Introduction
 
-ESN Cyprus ("we," "our," or "us") operates the **ESN Scanner** mobile application (the "App"). This
+ESN Cyprus ("we," "our," or "us") operates the **Omnia Scanner** mobile application (the "App").
+This
 Privacy Policy explains how we collect, use, disclosure, and safeguard your information when you use
 our App.
 

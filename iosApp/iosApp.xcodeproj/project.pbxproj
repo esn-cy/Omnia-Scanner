@@ -353,7 +353,7 @@
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iosApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "ESN Scanner";
+				INFOPLIST_KEY_CFBundleDisplayName = "Omnia Scanner";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to scan barcodes.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
@@ -461,7 +461,7 @@
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iosApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "ESN Scanner";
+				INFOPLIST_KEY_CFBundleDisplayName = "Omnia Scanner";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to scan barcodes.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";

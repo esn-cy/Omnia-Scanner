@@ -43,7 +43,7 @@ import org.esncy.esnscanner.ui.screens.CameraScreen
 import org.esncy.esnscanner.ui.screens.HomeScreen
 import org.esncy.esnscanner.ui.screens.RegisterScreen
 import org.esncy.esnscanner.ui.screens.SettingsScreen
-import org.esncy.esnscanner.ui.theme.ESNScannerAppTheme
+import org.esncy.esnscanner.ui.theme.OmniaScannerAppTheme
 
 @Composable
 fun App(
@@ -82,7 +82,7 @@ fun App(
         onError = {}
     )
 
-    ESNScannerAppTheme {
+    OmniaScannerAppTheme {
         AppContent(viewModels = viewModels, authLauncher = initAuthLauncher)
     }
 }
@@ -127,7 +127,7 @@ fun AppContent(
             ),
             color = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
-            ESNcardNavHost(
+            OmniaScannerNavHost(
                 navController = navController,
                 startDestination = Destinations.Home.spec.route,
                 viewModels = viewModels,
@@ -139,7 +139,7 @@ fun AppContent(
 }
 
 @Composable
-fun ESNcardNavHost(
+fun OmniaScannerNavHost(
     navController: NavHostController,
     startDestination: String,
     viewModels: ViewModels,

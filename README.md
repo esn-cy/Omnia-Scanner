@@ -1,9 +1,10 @@
 <h1 align="center">
-    <img src="./androidApp/src/main/ic_launcher-playstore.png" height="200" alt="ESN Scanner Logo"/><br>
-    ESN Scanner
+    <img src="./androidApp/src/main/ic_launcher-playstore.png" height="200" alt="Omnia Scanner Logo"/><br>
+    Omnia Scanner
 </h1>
 
-ESN Scanner is a Kotlin Multiplatform (KMP) application designed to validate ESNcards and event Free
+Omnia Scanner is a Kotlin Multiplatform (KMP) application designed to validate ESNcards and event
+Free
 Passes efficiently.
 Built with modern mobile technologies, it ensures a smooth experience for ESN volunteers and staff
 on both Android and iOS devices.

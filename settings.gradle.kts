@@ -30,5 +30,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ESNScanner"
+rootProject.name = "Omnia Scanner"
 include(":app", ":androidApp")

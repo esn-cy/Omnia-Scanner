@@ -1,17 +1,17 @@
 {
   "images": [
     {
-      "filename": "Barcode.png",
+      "filename": "OmniaScanner@1x.png",
       "idiom": "universal",
       "scale": "1x"
     },
     {
-      "filename": "Barcode@2x.png",
+      "filename": "OmniaScanner@2x.png",
       "idiom": "universal",
       "scale": "2x"
     },
     {
-      "filename": "Barcode@3x.png",
+      "filename": "OmniaScanner@3x.png",
       "idiom": "universal",
       "scale": "3x"
     }

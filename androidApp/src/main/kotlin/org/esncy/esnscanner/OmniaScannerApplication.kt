@@ -3,9 +3,9 @@ package org.esncy.esnscanner
 import android.app.Application
 import qrgenerator.AppContext
 
-class ESNScannerApplication : Application() {
+class OmniaScannerApplication : Application() {
     companion object {
-        lateinit var INSTANCE: ESNScannerApplication
+        lateinit var INSTANCE: OmniaScannerApplication
     }
 
     override fun onCreate() {

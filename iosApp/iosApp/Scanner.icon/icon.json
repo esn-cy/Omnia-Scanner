@@ -1,43 +1,16 @@
 {
   "fill": {
-    "automatic-gradient": "extended-gray:1.00000,1.00000"
+    "solid": "display-p3:1.00000,1.00000,1.00000,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
-          "blend-mode-specializations": [
-            {
-              "value": "normal"
-            },
-            {
-              "appearance": "tinted",
-              "value": "normal"
-            }
-          ],
-          "fill-specializations": [
-            {
-              "value": "automatic"
-            },
-            {
-              "appearance": "tinted",
-              "value": "automatic"
-            }
-          ],
-          "glass-specializations": [
-            {
-              "value": false
-            },
-            {
-              "appearance": "tinted",
-              "value": false
-            }
-          ],
-          "hidden": false,
-          "image-name": "Barcode.svg",
-          "name": "Barcode",
+          "glass": false,
+          "image-name": "OmniaScanner.svg",
+          "name": "OmniaScanner",
           "position": {
-            "scale": 2,
+            "scale": 7.5,
             "translation-in-points": [
               0,
               0
@@ -47,18 +20,15 @@
       ],
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.6
       },
       "translucency": {
         "enabled": true,
-        "value": 0.5
+        "value": 0.2
       }
     }
   ],
   "supported-platforms": {
-    "circles": [
-      "watchOS"
-    ],
     "squares": [
       "iOS"
     ]

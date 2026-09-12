@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.ESNScannerApp.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.OmniaScannerApp.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/barcode_animated</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/scanner_animated</item>
         <item name="windowSplashScreenAnimationDuration">750</item>
-        <item name="postSplashScreenTheme">@style/Theme.ESNScannerApp</item>
+        <item name="postSplashScreenTheme">@style/Theme.OmniaScannerApp</item>
         <item name="android:windowSplashScreenBehavior">icon_preferred</item>
     </style>
 </resources>

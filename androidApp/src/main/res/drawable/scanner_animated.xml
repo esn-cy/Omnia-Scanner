@@ -1,0 +1,854 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="192dp"
+            android:height="192dp"
+            android:viewportWidth="100"
+            android:viewportHeight="100">
+            <group
+                android:name="scanner_group"
+                android:scaleX="0.6"
+                android:scaleY="0.6"
+                android:translateX="20"
+                android:translateY="20">
+                <path
+                    android:name="segment_1"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M0,50C0,45.81 0.52,41.73 1.49,37.84L1.49,62.16C0.52,58.27 0,54.19 0,50Z" />
+                <path
+                    android:name="segment_2"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M2.24,64.83L2.24,35.17C2.47,34.43 2.72,33.69 2.99,32.96L2.99,67.04C2.72,66.31 2.47,65.57 2.24,64.83Z" />
+                <path
+                    android:name="segment_3"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M4.48,70.7L4.48,29.3C5.15,27.82 5.9,26.37 6.72,24.97L6.72,75.03C5.9,73.63 5.15,72.18 4.48,70.7Z" />
+                <path
+                    android:name="segment_4"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M8.21,77.44L8.21,22.56C8.69,21.83 9.19,21.11 9.7,20.41L9.7,79.59C9.19,78.89 8.69,78.17 8.21,77.44Z" />
+                <path
+                    android:name="segment_5"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M11.19,81.52L11.19,18.48C11.44,18.18 11.69,17.88 11.94,17.59L11.94,82.41C11.69,82.12 11.44,81.82 11.19,81.52Z" />
+                <path
+                    android:name="segment_6"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M12.69,83.27L12.69,16.73C13.41,15.92 14.15,15.14 14.93,14.38L14.93,85.62C14.15,84.86 13.41,84.08 12.69,83.27Z" />
+                <path
+                    android:name="segment_7"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M16.42,87.03L16.42,12.97C17.15,12.31 17.89,11.67 18.66,11.05L18.66,88.95C17.89,88.33 17.15,87.69 16.42,87.03Z" />
+                <path
+                    android:name="segment_8"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M19.4,89.54L19.4,10.46C20.13,9.9 20.88,9.35 21.64,8.82L21.64,91.18C20.88,90.65 20.13,90.1 19.4,89.54Z" />
+                <path
+                    android:name="segment_9"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M22.39,91.68L22.39,8.32C22.88,7.99 23.38,7.68 23.88,7.37L23.88,92.63C23.38,92.32 22.88,92.01 22.39,91.68Z" />
+                <path
+                    android:name="segment_10"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M24.63,93.08L24.63,6.92C25.6,6.34 26.6,5.8 27.61,5.29L27.61,38.87C25.94,42.22 25,46 25,50C25,54 25.94,57.78 27.61,61.13L27.61,94.71C26.6,94.2 25.6,93.66 24.63,93.08Z" />
+                <path
+                    android:name="segment_11t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M29.85,35.21L29.85,4.23C30.1,4.12 30.35,4.01 30.6,3.91L30.6,34.24C30.34,34.56 30.09,34.88 29.85,35.21Z" />
+                <path
+                    android:name="segment_11b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M30.6,65.76L30.6,96.09C30.35,95.99 30.1,95.88 29.85,95.77L29.85,64.79C30.09,65.12 30.34,65.44 30.6,65.76Z" />
+                <path
+                    android:name="segment_12t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M31.34,33.37L31.34,3.6C31.59,3.5 31.84,3.4 32.09,3.31L32.09,32.56C31.84,32.83 31.59,33.09 31.34,33.37Z" />
+                <path
+                    android:name="segment_12b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M32.09,67.43L32.09,96.69C31.84,96.6 31.59,96.5 31.34,96.4L31.34,66.63C31.59,66.91 31.84,67.17 32.09,67.43Z" />
+                <path
+                    android:name="segment_13t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M32.84,31.83L32.84,3.03C33.57,2.76 34.32,2.51 35.07,2.27L35.07,29.95C34.29,30.53 33.54,31.16 32.84,31.83Z" />
+                <path
+                    android:name="segment_13b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M35.07,70.05L35.07,97.73C34.32,97.5 33.57,97.24 32.84,96.97L32.84,68.17C33.54,68.84 34.29,69.47 35.07,70.05Z" />
+                <path
+                    android:name="segment_14t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M35.82,29.41L35.82,2.04C36.07,1.97 36.32,1.9 36.57,1.83L36.57,28.92C36.32,29.08 36.07,29.24 35.82,29.41Z" />
+                <path
+                    android:name="segment_14b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M36.57,71.08L36.57,98.17C36.32,98.1 36.07,98.03 35.82,97.96L35.82,70.59C36.07,70.76 36.32,70.92 36.57,71.08Z" />
+                <path
+                    android:name="segment_15t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M37.31,28.46L37.31,1.63C38.3,1.37 39.29,1.14 40.3,0.94L40.3,26.95C39.27,27.39 38.27,27.89 37.31,28.46Z" />
+                <path
+                    android:name="segment_15b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M40.3,73.04L40.3,99.06C39.29,98.86 38.3,98.63 37.31,98.37L37.31,71.54C38.27,72.11 39.27,72.61 40.3,73.04Z" />
+                <path
+                    android:name="segment_16t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M41.04,26.65L41.04,0.8C41.79,0.67 42.53,0.55 43.28,0.45L43.28,25.91C42.52,26.13 41.78,26.37 41.04,26.65Z" />
+                <path
+                    android:name="segment_16b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M43.28,74.09L43.28,99.55C42.53,99.45 41.79,99.33 41.04,99.2L41.04,73.35C41.78,73.63 42.52,73.87 43.28,74.09Z" />
+                <path
+                    android:name="segment_17t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M44.03,25.72L44.03,0.35C44.28,0.32 44.53,0.3 44.78,0.27L44.78,25.55C44.53,25.6 44.28,25.66 44.03,25.72Z" />
+                <path
+                    android:name="segment_17b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M44.78,74.45L44.78,99.73C44.53,99.7 44.28,99.68 44.03,99.65L44.03,74.28C44.28,74.34 44.53,74.4 44.78,74.45Z" />
+                <path
+                    android:name="segment_18t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M46.27,25.28L46.27,0.14C46.76,0.1 47.26,0.07 47.76,0.05L47.76,25.1C47.26,25.14 46.76,25.2 46.27,25.28Z" />
+                <path
+                    android:name="segment_18b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M47.76,74.9L47.76,99.95C47.26,99.93 46.76,99.9 46.27,99.86L46.27,74.72C46.76,74.8 47.26,74.86 47.76,74.9Z" />
+                <path
+                    android:name="segment_19t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M49.25,25.01L49.25,0C49.5,0 49.75,0 50,0L50,25C49.75,25 49.5,25 49.25,25.01Z" />
+                <path
+                    android:name="segment_19b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M50,75L50,100C49.75,100 49.5,100 49.25,100L49.25,74.99C49.5,75 49.75,75 50,75Z" />
+                <path
+                    android:name="segment_20t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M50.75,25.01L50.75,0C51,0.01 51.24,0.01 51.49,0.02L51.49,25.04C51.24,25.03 51,25.02 50.75,25.01Z" />
+                <path
+                    android:name="segment_20b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M51.49,75L51.49,99.92C51.21,99.94 50.96,99.96 50.75,99.97L50.75,75L51.49,75Z" />
+                <path
+                    android:name="segment_21t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M53.73,25.28L53.73,0.14C54.23,0.17 54.73,0.22 55.22,0.27L55.22,25.55C54.73,25.44 54.23,25.35 53.73,25.28Z" />
+                <path
+                    android:name="segment_21b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M55.22,75L55.22,99.36C54.7,99.47 54.2,99.56 53.73,99.64L53.73,75L55.22,75Z" />
+                <path
+                    android:name="segment_22t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M57.46,26.14L57.46,0.55C58.21,0.67 58.96,0.8 59.7,0.94L59.7,26.95C58.97,26.65 58.23,26.37 57.46,26.14Z" />
+                <path
+                    android:name="segment_22b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M59.7,75L59.7,98.08C58.94,98.37 58.19,98.61 57.46,98.81L57.46,75L59.7,75Z" />
+                <path
+                    android:name="segment_23t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M60.45,27.28L60.45,1.1C60.95,1.2 61.45,1.32 61.94,1.44L61.94,28.03C61.45,27.77 60.95,27.52 60.45,27.28Z" />
+                <path
+                    android:name="segment_23b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M61.94,75L61.94,97.15C61.44,97.38 60.94,97.6 60.45,97.8L60.45,75L61.94,75Z" />
+                <path
+                    android:name="segment_24t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M62.69,28.46L62.69,1.63C62.94,1.69 63.18,1.76 63.43,1.83L63.43,28.92C63.19,28.76 62.94,28.61 62.69,28.46Z" />
+                <path
+                    android:name="segment_24b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M63.43,75L63.43,96.39C63.18,96.52 62.94,96.66 62.69,96.78L62.69,75L63.43,75Z" />
+                <path
+                    android:name="segment_25t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M65.67,30.53L65.67,2.51C65.92,2.59 66.17,2.68 66.42,2.76L66.42,31.15C66.17,30.94 65.92,30.73 65.67,30.53Z" />
+                <path
+                    android:name="segment_25b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M66.42,75L66.42,94.44C66.17,94.63 65.92,94.81 65.67,94.99L65.67,75L66.42,75Z" />
+                <path
+                    android:name="segment_26t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M67.16,31.83L67.16,3.03C67.67,3.21 68.16,3.4 68.66,3.6L68.66,33.37C68.18,32.83 67.68,32.32 67.16,31.83Z" />
+                <path
+                    android:name="segment_26b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M68.66,75L68.66,92.46C68.17,92.95 67.68,93.41 67.16,93.84L67.16,75L68.66,75Z" />
+                <path
+                    android:name="segment_27t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M69.4,34.24L69.4,3.91C70.16,4.23 70.91,4.57 71.64,4.92L71.64,37.48C70.98,36.34 70.23,35.26 69.4,34.24Z" />
+                <path
+                    android:name="segment_27b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M71.64,75L71.64,88.59C70.97,89.72 70.21,90.74 69.4,91.65L69.4,75L71.64,75Z" />
+                <path
+                    android:name="segment_28t"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M73.88,42.59L73.88,6.07C74.38,6.34 74.88,6.63 75.37,6.92L75.37,74.99C75.13,75 75,75 75,75L75,50C75,47.42 74.61,44.93 73.88,42.59Z" />
+                <path
+                    android:name="segment_28b"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M75,75C75,78.19 74.59,80.98 73.88,83.41L73.88,75L75,75Z" />
+                <path
+                    android:name="segment_29"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M76.87,74.88L76.87,7.83C77.63,8.32 78.37,8.82 79.1,9.35L79.1,74.58C78.25,74.72 77.49,74.82 76.87,74.88Z" />
+                <path
+                    android:name="segment_30"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M79.85,74.44L79.85,9.9C80.1,10.08 80.35,10.27 80.6,10.46L80.6,74.28C80.34,74.34 80.09,74.39 79.85,74.44Z" />
+                <path
+                    android:name="segment_31"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M82.09,73.92L82.09,11.67C82.6,12.09 83.09,12.52 83.58,12.97L83.58,73.47C83.07,73.64 82.57,73.79 82.09,73.92Z" />
+                <path
+                    android:name="segment_32"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M85.07,72.94L85.07,14.38C85.58,14.88 86.08,15.39 86.57,15.91L86.57,72.32C86.07,72.55 85.57,72.75 85.07,72.94Z" />
+                <path
+                    android:name="segment_33"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M87.31,71.97L87.31,16.73C87.82,17.3 88.32,17.89 88.81,18.48L88.81,71.18C88.31,71.46 87.81,71.72 87.31,71.97Z" />
+                <path
+                    android:name="segment_34"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M90.3,70.25L90.3,20.41C90.81,21.11 91.31,21.83 91.79,22.56L91.79,69.14C91.3,69.54 90.8,69.9 90.3,70.25Z" />
+                <path
+                    android:name="segment_35"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M94.03,67.07L94.03,26.3C94.86,27.83 95.6,29.41 96.27,31.03L96.27,64.19C95.59,65.25 94.83,66.2 94.03,67.07Z" />
+                <path
+                    android:name="segment_36"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M97.01,62.94L97.01,32.96C97.28,33.69 97.53,34.43 97.76,35.17L97.76,61.44C97.53,61.96 97.28,62.46 97.01,62.94Z" />
+                <path
+                    android:name="segment_37"
+                    android:fillAlpha="0"
+                    android:fillColor="#ec008c"
+                    android:pathData="M98.51,59.57L98.51,37.84C99.48,41.73 100,45.81 100,50C100,53.72 99.45,56.88 98.51,59.57Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="scanner_group">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="0"
+                android:propertyName="fillAlpha"
+                android:valueFrom="1"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="segment_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="0"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="14"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_3">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="28"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_4">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="42"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_5">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="56"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_6">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="70"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_7">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="84"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_8">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="98"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_9">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="112"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_10">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="126"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_11t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="140"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_11b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="140"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_12t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="154"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_12b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="154"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_13t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="168"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_13b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="168"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_14t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="182"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_14b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="182"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_15t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="196"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_15b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="196"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_16t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="210"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_16b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="210"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_17t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="224"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_17b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="224"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_18t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="238"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_18b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="238"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_19t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="252"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_19b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="252"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_20t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="266"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_20b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="266"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_21t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="280"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_21b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="280"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_22t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="294"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_22b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="294"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_23t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="308"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_23b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="308"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_24t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="322"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_24b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="322"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_25t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="336"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_25b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="336"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_26t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="350"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_26b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="350"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_27t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="364"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_27b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="364"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_28t">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="378"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_28b">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="378"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_29">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="392"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_30">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="406"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_31">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="420"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_32">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="434"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_33">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="448"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_34">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="462"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_35">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="476"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_36">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="490"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+    <target android:name="segment_37">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="150"
+                android:propertyName="fillAlpha"
+                android:startOffset="504"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+</animated-vector>
