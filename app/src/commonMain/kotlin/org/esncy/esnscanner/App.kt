@@ -1,9 +1,12 @@
 package org.esncy.esnscanner
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -13,8 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -32,6 +37,7 @@ import org.esncy.esnscanner.models.UpdateViewModel
 import org.esncy.esnscanner.models.ViewModels
 import org.esncy.esnscanner.ui.Destinations
 import org.esncy.esnscanner.ui.components.AuthLauncher
+import org.esncy.esnscanner.ui.components.IssueIcons
 import org.esncy.esnscanner.ui.components.NavigationRail
 import org.esncy.esnscanner.ui.components.add.AddBottomBox
 import org.esncy.esnscanner.ui.components.add.AddTopBox
@@ -127,13 +133,25 @@ fun AppContent(
             ),
             color = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
-            OmniaScannerNavHost(
-                navController = navController,
-                startDestination = Destinations.Home.spec.route,
-                viewModels = viewModels,
-                authLauncher = authLauncher,
-                modifier = Modifier.fillMaxSize()
-            )
+            Box(modifier = Modifier.fillMaxSize()) {
+                OmniaScannerNavHost(
+                    navController = navController,
+                    startDestination = Destinations.Home.spec.route,
+                    viewModels = viewModels,
+                    authLauncher = authLauncher,
+                    modifier = Modifier.fillMaxSize()
+                )
+
+                IssueIcons(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .height(50.dp)
+                        .padding(8.dp)
+                        .zIndex(10f),
+                    settingsViewModel = viewModels.settingsViewModel,
+                    tokenViewModel = viewModels.tokenViewModel,
+                )
+            }
         }
     }
 }
