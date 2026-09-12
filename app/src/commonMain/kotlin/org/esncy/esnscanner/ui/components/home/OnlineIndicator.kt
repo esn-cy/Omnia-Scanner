@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.esncy.esnscanner.models.OnlineStatus
 import org.esncy.esnscanner.models.OnlineUIState
 import org.esncy.esnscanner.models.OnlineViewModel
 import org.esncy.esnscanner.ui.theme.statusColorScheme
@@ -39,9 +40,9 @@ fun OnlineIndicator(
     ) {
         when (uiState) {
             is OnlineUIState.Loading -> {
-                StatusRow(label = "Local Status", status = "LOADING...")
-                StatusRow(label = "International Status", status = "LOADING...")
-                StatusRow(label = "Dataset Status", status = "LOADING...")
+                StatusRow(label = "Local Status", status = OnlineStatus.Loading)
+                StatusRow(label = "International Status", status = OnlineStatus.Loading)
+                StatusRow(label = "Dataset Status", status = OnlineStatus.Loading)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -70,15 +71,15 @@ fun OnlineIndicator(
 
                 StatusRow(
                     label = "Local Status",
-                    status = if (isLocalOnline) "Online" else "Offline"
+                    status = isLocalOnline
                 )
                 StatusRow(
                     label = "International Status",
-                    status = if (isInternationalOnline) "Online" else "Offline"
+                    status = isInternationalOnline
                 )
                 StatusRow(
                     label = "Dataset Status",
-                    status = if (isDatasetOnline) "Online" else "Offline"
+                    status = isDatasetOnline
                 )
 
                 Box(
@@ -134,9 +135,9 @@ fun OnlineIndicator(
             }
 
             is OnlineUIState.Idle -> {
-                StatusRow(label = "Local Status", status = "-")
-                StatusRow(label = "International Status", status = "-")
-                StatusRow(label = "Dataset Status", status = "-")
+                StatusRow(label = "Local Status", status = OnlineStatus.Idle)
+                StatusRow(label = "International Status", status = OnlineStatus.Idle)
+                StatusRow(label = "Dataset Status", status = OnlineStatus.Idle)
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -159,12 +160,12 @@ fun OnlineIndicator(
 }
 
 @Composable
-fun StatusRow(label: String, status: String) {
+fun StatusRow(label: String, status: OnlineStatus) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(if (status != "Offline") MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.errorContainer)
+            .background(if (status != OnlineStatus.Offline) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.errorContainer)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -179,15 +180,14 @@ fun StatusRow(label: String, status: String) {
 }
 
 @Composable
-fun StatusText(status: String) {
+fun StatusText(status: OnlineStatus) {
     val textColor = when (status) {
-        "LOADING..." -> MaterialTheme.colorScheme.onSurface
-        "Online" -> MaterialTheme.statusColorScheme.success
-        "Offline" -> MaterialTheme.colorScheme.error
+        OnlineStatus.Online -> MaterialTheme.statusColorScheme.success
+        OnlineStatus.Offline, OnlineStatus.Disabled -> MaterialTheme.colorScheme.error
         else -> MaterialTheme.colorScheme.onSurface
     }
     Text(
-        text = status,
+        text = status.name,
         color = textColor,
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp

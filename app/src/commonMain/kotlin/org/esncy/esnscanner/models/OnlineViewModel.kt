@@ -14,6 +14,7 @@ import kotlinx.coroutines.withContext
 import org.esncy.esnscanner.Firebase
 import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
+import org.esncy.esnscanner.exceptions.ConfigurationException
 import kotlin.time.Clock
 
 sealed interface OnlineUIState {
@@ -22,12 +23,20 @@ sealed interface OnlineUIState {
     data class Success(val result: OnlineResult) : OnlineUIState
 }
 
+enum class OnlineStatus(val isAvailable: Boolean) {
+    Idle(false),
+    Loading(false),
+    Online(true),
+    Offline(false),
+    Disabled(false)
+}
+
 data class OnlineResult(
     val timestamp: Long,
     var serviceStatus: String,
-    var isLocalOnline: Boolean,
-    var isInternationalOnline: Boolean,
-    val isDatasetOnline: Boolean
+    var isLocalOnline: OnlineStatus,
+    var isInternationalOnline: OnlineStatus,
+    val isDatasetOnline: OnlineStatus
 )
 
 class OnlineViewModel(
@@ -70,9 +79,9 @@ class OnlineViewModel(
 
             val isFresh = localTime - successResult.timestamp < 1800
             val isFull =
-                successResult.isLocalOnline &&
-                        successResult.isInternationalOnline &&
-                        successResult.isDatasetOnline
+                successResult.isLocalOnline.isAvailable &&
+                        successResult.isInternationalOnline.isAvailable &&
+                        successResult.isDatasetOnline.isAvailable
 
             return isFresh && isFull
         }
@@ -98,17 +107,19 @@ class OnlineViewModel(
             val results = withContext(Dispatchers.IO) {
                 val localDef = async {
                     try {
-                        apiService.localOnlineTest()
+                        if (apiService.localOnlineTest()) OnlineStatus.Online else OnlineStatus.Offline
                     } catch (_: ConfigurationException) {
-                        false
+                        OnlineStatus.Disabled
                     }
                 }
-                val interDef = async { apiService.internationalOnlineTest() }
+                val interDef = async {
+                    if (apiService.internationalOnlineTest()) OnlineStatus.Online else OnlineStatus.Offline
+                }
                 val dataDef = async {
                     try {
-                        apiService.datasetOnlineTest()
+                        if (apiService.datasetOnlineTest()) OnlineStatus.Online else OnlineStatus.Offline
                     } catch (_: ConfigurationException) {
-                        false
+                        OnlineStatus.Disabled
                     }
                 }
 
@@ -118,7 +129,11 @@ class OnlineViewModel(
             val (isLocalOnline, isInternationalOnline, isDatasetOnline) = results
 
             val serviceStatus =
-                when (Triple(isLocalOnline, isInternationalOnline, isDatasetOnline)) {
+                when (Triple(
+                    isLocalOnline.isAvailable,
+                    isInternationalOnline.isAvailable,
+                    isDatasetOnline.isAvailable
+                )) {
                     Triple(true, true, true) -> "Full Information Available"
                     Triple(true, false, true) -> "Section Information Only"
                     Triple(true, false, false) -> "Website Information Only"

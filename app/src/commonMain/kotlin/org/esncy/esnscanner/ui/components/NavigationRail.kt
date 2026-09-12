@@ -69,9 +69,9 @@ fun NavigationRail(
                         is OnlineUIState.Success -> {
                             when (destination.spec.enabledCondition) {
                                 null -> true
-                                "isLocalOnline" -> (onlineState as OnlineUIState.Success).result.isLocalOnline
-                                "isInternationalOnline" -> (onlineState as OnlineUIState.Success).result.isInternationalOnline
-                                "isDatasetOnline" -> (onlineState as OnlineUIState.Success).result.isDatasetOnline
+                                "isLocalOnline" -> (onlineState as OnlineUIState.Success).result.isLocalOnline.isAvailable
+                                "isInternationalOnline" -> (onlineState as OnlineUIState.Success).result.isInternationalOnline.isAvailable
+                                "isDatasetOnline" -> (onlineState as OnlineUIState.Success).result.isDatasetOnline.isAvailable
                                 "oneOnline" -> (onlineState as OnlineUIState.Success).result.serviceStatus != "No Information Available"
                                 else -> false
                             }
