@@ -27,8 +27,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.models.AddViewModel
+import org.esncy.esnscanner.models.CheckInViewModel
 import org.esncy.esnscanner.models.OnlineViewModel
-import org.esncy.esnscanner.models.ScanViewModel
 import org.esncy.esnscanner.models.SettingsViewModel
 import org.esncy.esnscanner.models.StatusViewModel
 import org.esncy.esnscanner.models.Statuses
@@ -41,8 +41,8 @@ import org.esncy.esnscanner.ui.components.IssueIcons
 import org.esncy.esnscanner.ui.components.NavigationRail
 import org.esncy.esnscanner.ui.components.add.AddBottomBox
 import org.esncy.esnscanner.ui.components.add.AddTopBox
-import org.esncy.esnscanner.ui.components.scan.ScanBottomBox
-import org.esncy.esnscanner.ui.components.scan.ScanTopBox
+import org.esncy.esnscanner.ui.components.checkin.CheckInBottomBox
+import org.esncy.esnscanner.ui.components.checkin.CheckInTopBox
 import org.esncy.esnscanner.ui.components.status.StatusBottomBox
 import org.esncy.esnscanner.ui.components.status.StatusTopBox
 import org.esncy.esnscanner.ui.screens.CameraScreen
@@ -74,7 +74,7 @@ fun App(
             OnlineViewModel(settingsViewModel.dataFlow, clients),
             StatusViewModel(settingsViewModel.dataFlow, Statuses.Paid, clients),
             StatusViewModel(settingsViewModel.dataFlow, Statuses.Issued, clients),
-            ScanViewModel(settingsViewModel.dataFlow, clients),
+            CheckInViewModel(settingsViewModel.dataFlow, clients),
             settingsViewModel,
             tokenViewModel,
             updateViewModel
@@ -175,17 +175,17 @@ fun OmniaScannerNavHost(
                 updateViewModel = viewModels.updateViewModel,
             )
         }
-        composable(route = Destinations.Scan.spec.route) {
+        composable(route = Destinations.CheckIn.spec.route) {
             CameraScreen(
-                viewModels.scanViewModel,
+                viewModels.checkInViewModel,
                 TopBox = { uiState, modifier ->
-                    ScanTopBox(
+                    CheckInTopBox(
                         uiState,
                         modifier,
                         KtorClients(viewModels.tokenViewModel)
                     )
                 },
-                BottomBox = { uiState, modifier -> ScanBottomBox(uiState, modifier) }
+                BottomBox = { uiState, modifier -> CheckInBottomBox(uiState, modifier) }
             )
         }
         composable(route = Destinations.Add.spec.route) {

@@ -1,4 +1,4 @@
-package org.esncy.esnscanner.ui.components.scan
+package org.esncy.esnscanner.ui.components.checkin
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -35,17 +35,17 @@ import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.crossfade
 import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.getPlatformContext
-import org.esncy.esnscanner.models.GuestScanResult
-import org.esncy.esnscanner.models.PassScanResult
-import org.esncy.esnscanner.models.ScanUIState
+import org.esncy.esnscanner.models.CheckInUIState
+import org.esncy.esnscanner.models.GuestCheckInResult
+import org.esncy.esnscanner.models.PassCheckInResult
 import org.esncy.esnscanner.ui.theme.ESNCyan
 import org.esncy.esnscanner.ui.theme.ESNDarkBlue
 import org.esncy.esnscanner.ui.theme.statusColorScheme
 
 @OptIn(ExperimentalCoilApi::class)
 @Composable
-fun ScanTopBox(
-    uiState: ScanUIState,
+fun CheckInTopBox(
+    uiState: CheckInUIState,
     modifier: Modifier,
     clients: KtorClients
 ) {
@@ -63,7 +63,7 @@ fun ScanTopBox(
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(16.dp)
     ) {
-        if (uiState is ScanUIState.Success) {
+        if (uiState is CheckInUIState.Success) {
             Row(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
@@ -104,7 +104,7 @@ fun ScanTopBox(
                 Spacer(modifier = Modifier.width(16.dp))
 
                 when (uiState.result) {
-                    is PassScanResult -> {
+                    is PassCheckInResult -> {
                         Column(
                             modifier = Modifier.fillMaxHeight(),
                             verticalArrangement = Arrangement.SpaceEvenly
@@ -118,7 +118,7 @@ fun ScanTopBox(
                         }
                     }
 
-                    is GuestScanResult -> {
+                    is GuestCheckInResult -> {
                         Column(
                             modifier = Modifier.fillMaxHeight(),
                             verticalArrangement = Arrangement.SpaceEvenly
@@ -132,7 +132,7 @@ fun ScanTopBox(
                 }
             }
         }
-        if (uiState is ScanUIState.Loading) {
+        if (uiState is CheckInUIState.Loading) {
             CircularProgressIndicator(
                 modifier = Modifier
                     .fillMaxSize(0.25f)

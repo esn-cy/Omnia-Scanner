@@ -29,21 +29,21 @@ import org.esncy.esnscanner.ui.screens.CameraViewModel
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
-sealed interface ScanUIState {
-    data object Idle : ScanUIState
-    data object Loading : ScanUIState
-    data class Success(val result: ScanResult, val lastScan: String) : ScanUIState
-    data class Error(val message: String, val lastScan: String) : ScanUIState
+sealed interface CheckInUIState {
+    data object Idle : CheckInUIState
+    data object Loading : CheckInUIState
+    data class Success(val result: CheckInResult, val lastScan: String) : CheckInUIState
+    data class Error(val message: String, val lastScan: String) : CheckInUIState
 }
 
-interface ScanResult {
+interface CheckInResult {
     var identifier: String
     var fullName: String
     var profileImageURL: String
     var result: String
 }
 
-data class PassScanResult(
+data class PassCheckInResult(
     override var identifier: String,
     override var fullName: String,
     var nationality: String,
@@ -53,9 +53,9 @@ data class PassScanResult(
     var expirationDate: String,
     override var profileImageURL: String,
     override var result: String
-) : ScanResult
+) : CheckInResult
 
-data class GuestScanResult(
+data class GuestCheckInResult(
     override var identifier: String,
     override var fullName: String,
     val refererFullName: String,
@@ -63,40 +63,12 @@ data class GuestScanResult(
     val dateRedeemed: String,
     override var profileImageURL: String,
     override var result: String
-) : ScanResult
+) : CheckInResult
 
-enum class ScanTypes(
-    val regex: Regex,
-    val exactMatchRequired: Boolean
-) {
-    ESNcard(Regex("\\d{7}[A-Z]{3}[A-Z0-9]"), false),
-    FreePass(Regex("^[A-F0-9]{32}$"), true),
-    GuestPass(Regex("^GUEST[A-F0-9]{27}$"), true);
-
-    companion object {
-        fun getType(scannedString: String): Pair<ScanTypes?, String?> {
-            for (type in entries.filter { it.exactMatchRequired }) {
-                if (type.regex.matches(scannedString)) {
-                    return Pair(type, scannedString)
-                }
-            }
-
-            for (type in entries.filter { !it.exactMatchRequired }) {
-                val match = type.regex.find(scannedString)
-                if (match != null) {
-                    return Pair(type, match.value)
-                }
-            }
-
-            return Pair(null, null)
-        }
-    }
-}
-
-class ScanViewModel(
+class CheckInViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
-) : ViewModel(), CameraViewModel<ScanUIState> {
+) : ViewModel(), CameraViewModel<CheckInUIState> {
     val settings: Settings?
         get() = settingsDataFlow.value
 
@@ -117,23 +89,23 @@ class ScanViewModel(
         }
     }
 
-    private val _state = MutableStateFlow<ScanUIState>(ScanUIState.Idle)
+    private val _state = MutableStateFlow<CheckInUIState>(CheckInUIState.Idle)
     override val state = _state.asStateFlow()
 
     @OptIn(ExperimentalTime::class)
     override fun onScan(scannedString: String) {
-        if (_state.value is ScanUIState.Loading) return
+        if (_state.value is CheckInUIState.Loading) return
 
         val lastScan =
-            if (_state.value is ScanUIState.Success) (_state.value as ScanUIState.Success).lastScan else if (_state.value is ScanUIState.Error) (_state.value as ScanUIState.Error).lastScan else null
+            if (_state.value is CheckInUIState.Success) (_state.value as CheckInUIState.Success).lastScan else if (_state.value is CheckInUIState.Error) (_state.value as CheckInUIState.Error).lastScan else null
         if (lastScan == scannedString) return
 
-        _state.value = ScanUIState.Loading
+        _state.value = CheckInUIState.Loading
 
         val (type, identifier) = ScanTypes.getType(scannedString)
 
         if (identifier == null || type == null) {
-            _state.value = ScanUIState.Error("Invalid", scannedString)
+            _state.value = CheckInUIState.Error("Invalid", scannedString)
             return
         }
 
@@ -148,13 +120,13 @@ class ScanViewModel(
                 if (type == ScanTypes.ESNcard) {
                     null
                 } else {
-                    _state.value = ScanUIState.Error(e.message, scannedString)
+                    _state.value = CheckInUIState.Error(e.message, scannedString)
                     return@launch
                 }
             }
 
             if (localInfo?.name == "BLACKLISTED" && localInfo.surname == "BLACKLISTED") {
-                _state.value = ScanUIState.Error("Blacklisted", identifier)
+                _state.value = CheckInUIState.Error("Blacklisted", identifier)
                 return@launch
             }
 
@@ -237,7 +209,7 @@ class ScanViewModel(
                     )
                         result += "/Inconsistent"
 
-                    PassScanResult(
+                    PassCheckInResult(
                         identifier = identifier,
                         fullName = fullName,
                         nationality = nationality,
@@ -252,13 +224,13 @@ class ScanViewModel(
 
                 ScanTypes.FreePass -> {
                     if (localInfo == null) {
-                        _state.value = ScanUIState.Error("Local Data Unavailable", scannedString)
+                        _state.value = CheckInUIState.Error("Local Data Unavailable", scannedString)
                         return@launch
                     }
 
                     val local = localInfo as? LocalPassResponse
                     if (local == null) {
-                        _state.value = ScanUIState.Error("Invalid Data", scannedString)
+                        _state.value = CheckInUIState.Error("Invalid Data", scannedString)
                         return@launch
                     }
 
@@ -298,7 +270,7 @@ class ScanViewModel(
                     val profileImage = local.profileImageURL
                         ?: if (cardStatus == "Valid" && result != "Already Scanned") "Valid" else "Invalid"
 
-                    PassScanResult(
+                    PassCheckInResult(
                         identifier = identifier,
                         fullName = fullName,
                         nationality = nationality,
@@ -313,13 +285,13 @@ class ScanViewModel(
 
                 ScanTypes.GuestPass -> {
                     if (localInfo == null) {
-                        _state.value = ScanUIState.Error("Local Data Unavailable", scannedString)
+                        _state.value = CheckInUIState.Error("Local Data Unavailable", scannedString)
                         return@launch
                     }
 
                     val local = localInfo as? LocalGuestResponse
                     if (local == null) {
-                        _state.value = ScanUIState.Error("Invalid Data", scannedString)
+                        _state.value = CheckInUIState.Error("Invalid Data", scannedString)
                         return@launch
                     }
 
@@ -337,7 +309,7 @@ class ScanViewModel(
                         status = "Already Redeemed"
                     }
 
-                    GuestScanResult(
+                    GuestCheckInResult(
                         identifier = identifier,
                         fullName = fullName,
                         refererFullName = local.refererName.trim() + " " + local.refererSurname.trim(),
@@ -349,9 +321,13 @@ class ScanViewModel(
                 }
             }
 
-            _state.value = ScanUIState.Success(
+            _state.value = CheckInUIState.Success(
                 scanResult, scannedString
             )
         }
+    }
+
+    fun onError(error: String) {
+        _state.value = CheckInUIState.Error(error, "")
     }
 }

@@ -7,7 +7,7 @@ data class ViewModels(
     val onlineViewModel: OnlineViewModel,
     val paidViewModel: StatusViewModel,
     val issueViewModel: StatusViewModel,
-    val scanViewModel: ScanViewModel,
+    val checkInViewModel: CheckInViewModel,
     val settingsViewModel: SettingsViewModel,
     val tokenViewModel: TokenViewModel,
     val updateViewModel: UpdateViewModel

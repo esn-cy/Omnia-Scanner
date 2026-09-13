@@ -1,4 +1,4 @@
-package org.esncy.esnscanner.ui.components.scan
+package org.esncy.esnscanner.ui.components.checkin
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,13 +12,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.esncy.esnscanner.models.ScanUIState
+import org.esncy.esnscanner.models.CheckInUIState
 import org.esncy.esnscanner.ui.theme.statusColorScheme
 
 @Composable
-fun ScanBottomBox(uiState: ScanUIState, modifier: Modifier) {
+fun CheckInBottomBox(uiState: CheckInUIState, modifier: Modifier) {
     val backgroundColor = when (uiState) {
-        is ScanUIState.Success -> {
+        is CheckInUIState.Success -> {
             when (uiState.result.result) {
                 "Valid" -> MaterialTheme.statusColorScheme.successContainer
                 "Already Scanned" -> MaterialTheme.colorScheme.errorContainer
@@ -42,9 +42,9 @@ fun ScanBottomBox(uiState: ScanUIState, modifier: Modifier) {
             }
         }
 
-        is ScanUIState.Error -> MaterialTheme.colorScheme.errorContainer
-        is ScanUIState.Loading -> MaterialTheme.colorScheme.surfaceContainer
-        is ScanUIState.Idle -> MaterialTheme.colorScheme.surfaceContainer
+        is CheckInUIState.Error -> MaterialTheme.colorScheme.errorContainer
+        is CheckInUIState.Loading -> MaterialTheme.colorScheme.surfaceContainer
+        is CheckInUIState.Idle -> MaterialTheme.colorScheme.surfaceContainer
     }
     Box(
         modifier = modifier
@@ -53,14 +53,14 @@ fun ScanBottomBox(uiState: ScanUIState, modifier: Modifier) {
         contentAlignment = Alignment.Center
     ) {
         val text = when (uiState) {
-            is ScanUIState.Success -> uiState.result.result
-            is ScanUIState.Error -> uiState.message
-            is ScanUIState.Loading -> "LOADING..."
-            is ScanUIState.Idle -> "Point camera at a barcode"
+            is CheckInUIState.Success -> uiState.result.result
+            is CheckInUIState.Error -> uiState.message
+            is CheckInUIState.Loading -> "LOADING..."
+            is CheckInUIState.Idle -> "Point camera at a barcode"
         }
 
         val color = when (uiState) {
-            is ScanUIState.Success -> {
+            is CheckInUIState.Success -> {
                 when (uiState.result.result) {
                     "Valid" -> MaterialTheme.statusColorScheme.onSuccessContainer
                     "Already Scanned" -> MaterialTheme.colorScheme.onErrorContainer
@@ -79,9 +79,9 @@ fun ScanBottomBox(uiState: ScanUIState, modifier: Modifier) {
                 }
             }
 
-            is ScanUIState.Error -> MaterialTheme.colorScheme.onErrorContainer
-            is ScanUIState.Loading -> MaterialTheme.colorScheme.onSurface
-            is ScanUIState.Idle -> MaterialTheme.colorScheme.onSurface
+            is CheckInUIState.Error -> MaterialTheme.colorScheme.onErrorContainer
+            is CheckInUIState.Loading -> MaterialTheme.colorScheme.onSurface
+            is CheckInUIState.Idle -> MaterialTheme.colorScheme.onSurface
         }
         Text(
             text = text,
