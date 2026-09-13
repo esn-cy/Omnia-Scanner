@@ -1,8 +1,8 @@
 package org.esncy.esnscanner
 
-import cocoapods.FirebasePerformance.FIRPerformance
-import cocoapods.FirebasePerformance.FIRTrace
 import kotlinx.cinterop.ExperimentalForeignApi
+import swiftPMImport.org.esncy.esnscanner.app.FIRPerformance
+import swiftPMImport.org.esncy.esnscanner.app.FIRTrace
 
 @OptIn(ExperimentalForeignApi::class)
 actual class Firebase {

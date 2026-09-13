@@ -3,14 +3,14 @@ packageName = "org.esncy.esnscanner"
 
 java = "11"
 minAndroid = "26"
-minIOS = "16.6"
+minIOS = "15.5"
 targetAndroid = "37"
 
-versionCode = "27"
-versionName = "2.4.3"
+versionCode = "28"
+versionName = "3.0.0"
 
-ios-mlkit = "9.0.0"
-ios-firebase = "12.14.0"
+ios-mlkit = "9.0.2"
+ios-firebase = "12.19.0"
 
 activityCompose = "1.13.0"
 agp = "9.2.1"
@@ -22,8 +22,8 @@ coilCompose = "3.4.0"
 composeMultiplatform = "1.11.1"
 coreSplashscreen = "1.2.0"
 datastore = "1.2.1"
-firebaseBom = "34.14.0"
-firebaseCrashlytics = "3.0.7"
+firebaseBom = "34.19.0"
+firebaseCrashlytics = "3.0.8"
 firebasePerf = "2.0.2"
 googleServices = "4.4.4"
 kotlinxCoroutinesPlayServices = "1.11.0"
@@ -103,7 +103,6 @@ android-multiplatform = { id = "com.android.kotlin.multiplatform.library", versi
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = {id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin"}
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-kotlin-cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods", version.ref = "kotlin" }
 
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 

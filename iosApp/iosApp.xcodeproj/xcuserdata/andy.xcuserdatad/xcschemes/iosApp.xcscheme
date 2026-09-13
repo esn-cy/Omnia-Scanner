@@ -14,7 +14,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "BBF8F522A15A9627AA446ED9"
-               BuildableName = "ESNScanner.app"
+               BuildableName = "OmniaScanner.app"
                BlueprintName = "iosApp"
                ReferencedContainer = "container:iosApp.xcodeproj">
             </BuildableReference>
@@ -43,7 +43,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "BBF8F522A15A9627AA446ED9"
-            BuildableName = "ESNScanner.app"
+            BuildableName = "OmniaScanner.app"
             BlueprintName = "iosApp"
             ReferencedContainer = "container:iosApp.xcodeproj">
          </BuildableReference>

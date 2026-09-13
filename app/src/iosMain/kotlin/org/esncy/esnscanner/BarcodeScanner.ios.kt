@@ -1,17 +1,17 @@
 package org.esncy.esnscanner
 
 import cnames.structs.opaqueCMSampleBuffer
-import cocoapods.GoogleMLKit.MLKBarcode
-import cocoapods.GoogleMLKit.MLKBarcodeFormatAztec
-import cocoapods.GoogleMLKit.MLKBarcodeFormatCode128
-import cocoapods.GoogleMLKit.MLKBarcodeFormatQRCode
-import cocoapods.GoogleMLKit.MLKBarcodeScanner
-import cocoapods.GoogleMLKit.MLKBarcodeScannerOptions
-import cocoapods.GoogleMLKit.MLKVisionImage
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
-import objcnames.protocols.MLKCompatibleImageProtocol
 import platform.UIKit.UIImageOrientation
+import swiftPMImport.org.esncy.esnscanner.app.MLKBarcode
+import swiftPMImport.org.esncy.esnscanner.app.MLKBarcodeFormatAztec
+import swiftPMImport.org.esncy.esnscanner.app.MLKBarcodeFormatCode128
+import swiftPMImport.org.esncy.esnscanner.app.MLKBarcodeFormatQRCode
+import swiftPMImport.org.esncy.esnscanner.app.MLKBarcodeScanner
+import swiftPMImport.org.esncy.esnscanner.app.MLKBarcodeScannerOptions
+import swiftPMImport.org.esncy.esnscanner.app.MLKCompatibleImageProtocol
+import swiftPMImport.org.esncy.esnscanner.app.MLKVisionImage
 import kotlin.native.runtime.GC
 import kotlin.native.runtime.NativeRuntimeApi
 

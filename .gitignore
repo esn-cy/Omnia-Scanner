@@ -18,8 +18,7 @@ iosApp/iosApp/GoogleService-Info.plist
 *.xcscmblueprint
 *.xccheckout
 
-*.podspec
-iosApp/Pods/
-!iosApp/Podfile
-!iosApp/Podfile.lock
-!iosApp/iosApp.xcworkspace
+.swiftpm-locks
+KotlinMultiplatformLinkedPackage
+Package.resolved
+Version.xcconfig
