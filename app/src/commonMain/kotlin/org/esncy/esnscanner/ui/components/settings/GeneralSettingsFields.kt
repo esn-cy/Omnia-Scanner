@@ -32,7 +32,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.serialization.json.Json
+import org.esncy.esnscanner.models.CameraPermissionHandler
+import org.esncy.esnscanner.models.CameraScanViewModel
 import org.esncy.esnscanner.models.Settings
 import org.esncy.esnscanner.models.SettingsUIState
 import org.esncy.esnscanner.models.SettingsViewModel
@@ -43,8 +46,6 @@ import org.esncy.esnscanner.resources.common.lock_open
 import org.esncy.esnscanner.resources.common.qr_code_scanner
 import org.esncy.esnscanner.resources.common.upload
 import org.esncy.esnscanner.ui.components.camera.CameraScanner
-import org.esncy.esnscanner.ui.components.camera.rememberCameraScannerState
-import org.esncy.esnscanner.ui.screens.CameraPermissionHandler
 import org.jetbrains.compose.resources.vectorResource
 import qrgenerator.qrkitpainter.QrKitBrush
 import qrgenerator.qrkitpainter.QrKitColors
@@ -68,7 +69,26 @@ fun GeneralSettingsFields(
 
     var isScanning by remember { mutableStateOf(false) }
     var isReceiving by remember { mutableStateOf(true) }
-    val cameraState = rememberCameraScannerState()
+
+    val cameraViewModel = viewModel {
+        CameraScanViewModel { barcodes ->
+            for (barcode in barcodes) {
+                try {
+                    val receivedConfig =
+                        Json.decodeFromString<Settings>(barcode)
+                    viewModel.updateSettings(
+                        receivedConfig.localSectionName,
+                        receivedConfig.localSectionCode,
+                        receivedConfig.localSectionDomain,
+                        receivedConfig.spreadsheetID
+                    )
+                } catch (_: Exception) {
+                    continue
+                }
+                isScanning = false
+            }
+        }
+    }
 
     LaunchedEffect(uiState) {
         if (uiState is SettingsUIState.Success) {
@@ -144,26 +164,8 @@ fun GeneralSettingsFields(
                     ) {
                         if (isReceiving) {
                             CameraScanner(
-                                onBarcodesScanned = { barcodes ->
-                                    for (barcode in barcodes) {
-                                        try {
-                                            val receivedConfig =
-                                                Json.decodeFromString<Settings>(barcode)
-                                            viewModel.updateSettings(
-                                                receivedConfig.localSectionName,
-                                                receivedConfig.localSectionCode,
-                                                receivedConfig.localSectionDomain,
-                                                receivedConfig.spreadsheetID
-                                            )
-                                        } catch (_: Exception) {
-                                            continue
-                                        }
-                                        isScanning = false
-                                        return@CameraScanner
-                                    }
-                                },
-                                state = cameraState,
-                                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp))
+                                cameraScanViewModel = cameraViewModel,
+                                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
                             )
                         } else {
                             val currentConfig = (uiState as? SettingsUIState.Success)?.result

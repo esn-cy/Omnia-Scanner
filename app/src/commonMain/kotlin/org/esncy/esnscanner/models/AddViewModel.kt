@@ -10,7 +10,6 @@ import org.esncy.esnscanner.Firebase
 import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.exceptions.ConfigurationException
-import org.esncy.esnscanner.ui.screens.CameraViewModel
 
 sealed interface AddUIState {
     data object Idle : AddUIState
@@ -27,7 +26,7 @@ data class AddResult(
 class AddViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
-) : ViewModel(), CameraViewModel<AddUIState> {
+) : ViewModel(), ScanViewModel<AddUIState> {
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,

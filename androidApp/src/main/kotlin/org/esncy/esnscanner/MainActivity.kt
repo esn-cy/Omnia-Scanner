@@ -13,6 +13,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import kotlinx.coroutines.CoroutineScope
@@ -27,9 +29,16 @@ import org.esncy.esnscanner.ui.components.AuthLauncher
 class MainActivity : ComponentActivity() {
     private val updateViewModel: UpdateViewModel by viewModels()
     private val settingsViewModel: SettingsViewModel by viewModels()
+    private val tokenViewModel: TokenViewModel by viewModels {
+        object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return TokenViewModel(settingsViewModel) as T
+            }
+        }
+    }
 
     private lateinit var appUpdateManager: AppUpdateManager
-    private lateinit var tokenViewModel: TokenViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
@@ -41,8 +50,6 @@ class MainActivity : ComponentActivity() {
         )
 
         super.onCreate(savedInstanceState)
-
-        tokenViewModel = TokenViewModel(settingsViewModel)
 
         appUpdateManager = AppUpdateManagerFactory.create(this)
 

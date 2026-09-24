@@ -15,11 +15,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -66,20 +66,34 @@ fun App(
 
     val clients = KtorClients(tokenViewModel)
 
-    val viewModels = remember {
-        ViewModels(
-            AddViewModel(settingsViewModel.dataFlow, clients),
-            StatusViewModel(settingsViewModel.dataFlow, Statuses.Blacklisted, clients),
-            StatusViewModel(settingsViewModel.dataFlow, Statuses.Delivered, clients),
-            OnlineViewModel(settingsViewModel.dataFlow, clients),
-            StatusViewModel(settingsViewModel.dataFlow, Statuses.Paid, clients),
-            StatusViewModel(settingsViewModel.dataFlow, Statuses.Issued, clients),
-            CheckInViewModel(settingsViewModel.dataFlow, clients),
-            settingsViewModel,
-            tokenViewModel,
-            updateViewModel
-        )
+    val addViewModel = viewModel { AddViewModel(settingsViewModel.dataFlow, clients) }
+    val blacklistedViewModel = viewModel(key = "Blacklisted") {
+        StatusViewModel(settingsViewModel.dataFlow, Statuses.Blacklisted, clients)
     }
+    val deliveredViewModel = viewModel(key = "Delivered") {
+        StatusViewModel(settingsViewModel.dataFlow, Statuses.Delivered, clients)
+    }
+    val paidViewModel = viewModel(key = "Paid") {
+        StatusViewModel(settingsViewModel.dataFlow, Statuses.Paid, clients)
+    }
+    val issuedViewModel = viewModel(key = "Issued") {
+        StatusViewModel(settingsViewModel.dataFlow, Statuses.Issued, clients)
+    }
+    val checkInViewModel = viewModel { CheckInViewModel(settingsViewModel.dataFlow, clients) }
+    val onlineViewModel = viewModel { OnlineViewModel(settingsViewModel.dataFlow, clients) }
+
+    val viewModels = ViewModels(
+        addViewModel = addViewModel,
+        blacklistViewModel = blacklistedViewModel,
+        deliverViewModel = deliveredViewModel,
+        onlineViewModel = onlineViewModel,
+        paidViewModel = paidViewModel,
+        issueViewModel = issuedViewModel,
+        checkInViewModel = checkInViewModel,
+        settingsViewModel = settingsViewModel,
+        tokenViewModel = tokenViewModel,
+        updateViewModel = updateViewModel
+    )
 
     val initAuthLauncher = authLauncher ?: AuthLauncher(
         onCodeReceived = { code ->

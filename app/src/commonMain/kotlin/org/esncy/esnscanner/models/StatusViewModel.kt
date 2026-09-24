@@ -9,7 +9,6 @@ import kotlinx.coroutines.launch
 import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.exceptions.ConfigurationException
-import org.esncy.esnscanner.ui.screens.CameraViewModel
 
 sealed interface StatusUIState {
     data object Idle : StatusUIState
@@ -40,7 +39,7 @@ class StatusViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     val status: Statuses,
     private val clients: KtorClients
-) : ViewModel(), CameraViewModel<StatusUIState> {
+) : ViewModel(), ScanViewModel<StatusUIState> {
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,

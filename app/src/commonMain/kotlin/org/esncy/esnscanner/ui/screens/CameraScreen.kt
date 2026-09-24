@@ -30,7 +30,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import kotlinx.coroutines.flow.StateFlow
+import androidx.lifecycle.viewmodel.compose.viewModel
+import org.esncy.esnscanner.models.CameraPermissionHandler
+import org.esncy.esnscanner.models.CameraScanViewModel
+import org.esncy.esnscanner.models.ScanViewModel
 import org.esncy.esnscanner.models.StatusUIState
 import org.esncy.esnscanner.models.StatusViewModel
 import org.esncy.esnscanner.resources.common.Res
@@ -38,23 +41,11 @@ import org.esncy.esnscanner.resources.common.flash_off_filled
 import org.esncy.esnscanner.resources.common.flash_on_filled
 import org.esncy.esnscanner.resources.common.report_outlined
 import org.esncy.esnscanner.ui.components.camera.CameraScanner
-import org.esncy.esnscanner.ui.components.camera.rememberCameraScannerState
 import org.esncy.esnscanner.ui.theme.ESNCyan
 import org.esncy.esnscanner.ui.theme.ESNGreen
 import org.esncy.esnscanner.ui.theme.ESNMagenta
 import org.esncy.esnscanner.ui.theme.ESNOrange
 import org.jetbrains.compose.resources.vectorResource
-
-interface CameraViewModel<T> {
-    val state: StateFlow<T>
-    fun onScan(scannedString: String)
-}
-
-@Composable
-expect fun CameraPermissionHandler(
-    onPermissionGranted: @Composable () -> Unit,
-    onPermissionDenied: @Composable () -> Unit
-)
 
 /**
  * A generic and reusable camera scanner layout.
@@ -68,43 +59,44 @@ expect fun CameraPermissionHandler(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> CameraScreen(
-    viewModel: CameraViewModel<T>,
+    viewModel: ScanViewModel<T>,
     TopBox: @Composable (uiState: T, modifier: Modifier) -> Unit,
     BottomBox: @Composable (uiState: T, modifier: Modifier) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val uiState by viewModel.state.collectAsState()
-    val cameraState = rememberCameraScannerState()
-
-    CameraPermissionHandler(
-        onPermissionDenied = {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Camera permission is required.")
+    val cameraViewModel = viewModel {
+        CameraScanViewModel { barcodes ->
+            for (barcode in barcodes) {
+                viewModel.onScan(barcode)
             }
-        },
-        onPermissionGranted = {
-            Box(
-                modifier = Modifier.fillMaxSize()
+        }
+    }
+
+    val uiState by viewModel.state.collectAsState()
+    val isPermissionGranted by cameraViewModel.isPermissionGranted.collectAsState()
+    val hasFlashUnit by cameraViewModel.hasFlashUnit.collectAsState()
+    val isFlashOn by cameraViewModel.isFlashOn.collectAsState()
+
+    if (isPermissionGranted) {
+        cameraViewModel.onPermissionResult(true)
+        Box(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Column(
+                modifier = modifier.fillMaxSize(),
             ) {
-                Column(
-                    modifier = modifier.fillMaxSize(),
-                ) {
-                    TopBox(uiState, Modifier.fillMaxWidth().weight(4.5f))
+                TopBox(uiState, Modifier.fillMaxWidth().weight(4.5f))
 
-                    BoxWithConstraints(modifier = Modifier.weight(4.5f).clipToBounds()) {
-                        CameraScanner(
-                            onBarcodesScanned = { barcodes ->
-                                for (barcode in barcodes) {
-                                    viewModel.onScan(barcode)
-                                }
-                            },
-                            state = cameraState,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                BoxWithConstraints(modifier = Modifier.weight(4.5f).clipToBounds()) {
+                    CameraScanner(
+                        cameraViewModel,
+                        modifier = Modifier.fillMaxSize()
+                    )
 
+                    if (hasFlashUnit) {
                         val actionSize = min(maxWidth, maxHeight) * 0.15f
                         FloatingActionButton(
-                            onClick = { cameraState.toggleFlash() },
+                            onClick = { cameraViewModel.toggleFlash() },
                             modifier = Modifier
                                 .padding(16.dp)
                                 .size(actionSize)
@@ -113,102 +105,113 @@ fun <T> CameraScreen(
                             contentColor = MaterialTheme.colorScheme.onPrimary
                         ) {
                             Icon(
-                                imageVector = if (cameraState.isFlashOn) vectorResource(Res.drawable.flash_off_filled) else vectorResource(
+                                imageVector = if (isFlashOn) vectorResource(Res.drawable.flash_off_filled) else vectorResource(
                                     Res.drawable.flash_on_filled
                                 ),
                                 contentDescription = "Scan QR Code"
                             )
                         }
-
-                        val boxSize = min(maxWidth, maxHeight) * 0.85f
-                        Box(
-                            modifier = Modifier
-                                .size(boxSize)
-                                .padding(16.dp)
-                                .align(Alignment.Center)
-                                .border(
-                                    width = 4.dp,
-                                    brush = Brush.linearGradient(
-                                        colors = listOf(
-                                            ESNCyan,
-                                            ESNMagenta,
-                                            ESNGreen,
-                                            ESNOrange
-                                        ),
-                                        start = Offset.Zero,
-                                        end = Offset.Infinite
-                                    ),
-                                    shape = RoundedCornerShape(16.dp)
-                                )
-                        )
                     }
 
-                    BottomBox(
-                        uiState,
-                        Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
+                    val boxSize = min(maxWidth, maxHeight) * 0.85f
+                    Box(
+                        modifier = Modifier
+                            .size(boxSize)
+                            .padding(16.dp)
+                            .align(Alignment.Center)
+                            .border(
+                                width = 4.dp,
+                                brush = Brush.linearGradient(
+                                    colors = listOf(
+                                        ESNCyan,
+                                        ESNMagenta,
+                                        ESNGreen,
+                                        ESNOrange
+                                    ),
+                                    start = Offset.Zero,
+                                    end = Offset.Infinite
+                                ),
+                                shape = RoundedCornerShape(16.dp)
+                            )
                     )
+                }
 
-                    if (uiState is StatusUIState.AwaitingInput) {
-                        val currentState = uiState as StatusUIState.AwaitingInput
-                        AlertDialog(
-                            icon = {
-                                Icon(
-                                    vectorResource(Res.drawable.report_outlined),
-                                    "Alert",
-                                    Modifier.size(48.dp),
-                                    MaterialTheme.colorScheme.error
-                                )
-                            },
-                            title = {
+                BottomBox(
+                    uiState,
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                )
+
+                if (uiState is StatusUIState.AwaitingInput) {
+                    val currentState = uiState as StatusUIState.AwaitingInput
+                    AlertDialog(
+                        icon = {
+                            Icon(
+                                vectorResource(Res.drawable.report_outlined),
+                                "Alert",
+                                Modifier.size(48.dp),
+                                MaterialTheme.colorScheme.error
+                            )
+                        },
+                        title = {
+                            Text(
+                                text = currentState.title,
+                                style = MaterialTheme.typography.headlineMedium,
+                                textAlign = TextAlign.Center
+                            )
+                        },
+                        text = {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
                                 Text(
-                                    text = currentState.title,
-                                    style = MaterialTheme.typography.headlineMedium,
+                                    text = currentState.body,
                                     textAlign = TextAlign.Center
                                 )
-                            },
-                            text = {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
-                                    Text(
-                                        text = currentState.body,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    Text(
-                                        text = "Do you want to proceed?",
-                                        textAlign = TextAlign.Center
-                                    )
-                                    Spacer(Modifier.height(8.dp))
-                                    Text(
-                                        text = "(Note: This is not reversible)",
-                                        textAlign = TextAlign.Center,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
-                            },
-                            onDismissRequest = { (viewModel as StatusViewModel).reset() },
-                            confirmButton = {
-                                TextButton({
-                                    (viewModel as StatusViewModel).updateStatus(
-                                        currentState.identifier,
-                                        currentState.lastScan
-                                    )
-                                }) { Text("Confirm") }
-                            },
-                            dismissButton = {
-                                TextButton(
-                                    onClick = { (viewModel as StatusViewModel).reset() }
-                                ) {
-                                    Text("Dismiss")
-                                }
+                                Text(
+                                    text = "Do you want to proceed?",
+                                    textAlign = TextAlign.Center
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    text = "(Note: This is not reversible)",
+                                    textAlign = TextAlign.Center,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
-                        )
-                    }
+                        },
+                        onDismissRequest = { (viewModel as StatusViewModel).reset() },
+                        confirmButton = {
+                            TextButton({
+                                (viewModel as StatusViewModel).updateStatus(
+                                    currentState.identifier,
+                                    currentState.lastScan
+                                )
+                            }) { Text("Confirm") }
+                        },
+                        dismissButton = {
+                            TextButton(
+                                onClick = { (viewModel as StatusViewModel).reset() }
+                            ) {
+                                Text("Dismiss")
+                            }
+                        }
+                    )
                 }
             }
         }
-    )
+    } else {
+        CameraPermissionHandler(
+            onPermissionGranted = {
+                cameraViewModel.onPermissionResult(true)
+            },
+            onPermissionDenied = {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("Camera permission is required.")
+                }
+            }
+        )
+    }
 }

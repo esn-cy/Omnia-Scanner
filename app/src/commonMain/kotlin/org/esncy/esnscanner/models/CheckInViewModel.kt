@@ -25,7 +25,6 @@ import org.esncy.esnscanner.data.getIssuingSection
 import org.esncy.esnscanner.data.getOptionalDate
 import org.esncy.esnscanner.exceptions.ConfigurationException
 import org.esncy.esnscanner.resources.common.Res
-import org.esncy.esnscanner.ui.screens.CameraViewModel
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
