@@ -120,13 +120,17 @@ class TokenViewModel(
 
         _authState.value = AuthUIState.InProgress(verifier)
 
+        val scopes = listOf(
+            "omnia_scanner_esn_membership_manager",
+        )
+
         return "https://${settings!!.localSectionDomain}/oauth/authorize?" +
                 "response_type=code&" +
-                "client_id=45534e20-5363-616e-6572-204f41757468&" +
-                "scope=esn_scanner&" +
+                "client_id=4f6d6e69-6120-5363-616e-6e6572204170&" +
+                "scope=${scopes.joinToString("%20")}&" +
                 "code_challenge=$challenge&" +
                 "code_challenge_method=S256&" +
-                "redirect_uri=org.esncy.esnscanner://callback"
+                "redirect_uri=org.esncy.esnscanner://auth/callback"
     }
 
     fun handleCallback(code: String) {
@@ -144,10 +148,10 @@ class TokenViewModel(
                     url = "https://${settings!!.localSectionDomain}/oauth/token",
                     formParameters = Parameters.build {
                         append("grant_type", "authorization_code")
-                        append("client_id", "45534e20-5363-616e-6572-204f41757468")
+                        append("client_id", "4f6d6e69-6120-5363-616e-6e6572204170")
                         append("code", code)
                         append("code_verifier", verifier)
-                        append("redirect_uri", "org.esncy.esnscanner://callback")
+                        append("redirect_uri", "org.esncy.esnscanner://auth/callback")
                     }
                 ).body()
 

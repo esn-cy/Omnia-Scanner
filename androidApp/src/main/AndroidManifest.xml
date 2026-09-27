@@ -39,7 +39,8 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:host="callback"
+                    android:host="auth"
+                    android:path="/callback"
                     android:scheme="org.esncy.esnscanner" />
             </intent-filter>
         </activity>

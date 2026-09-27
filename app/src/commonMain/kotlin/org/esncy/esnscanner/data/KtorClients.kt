@@ -60,7 +60,7 @@ class KtorClients(
                             formParameters = Parameters.build {
                                 append("grant_type", "refresh_token")
                                 append("refresh_token", oldTokens?.refreshToken ?: "")
-                                append("client_id", "45534e20-5363-616e-6572-204f41757468")
+                                append("client_id", "4f6d6e69-6120-5363-616e-6e6572204170")
                             }
                         ) { markAsRefreshTokenRequest() }
 
