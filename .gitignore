@@ -14,7 +14,7 @@ androidApp/release
 androidApp/google-services.json
 iosApp/iosApp/GoogleService-Info.plist
 
-*.xcuserdata/
+iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata
 *.xcscmblueprint
 *.xccheckout
 
