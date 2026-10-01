@@ -23,6 +23,8 @@ import platform.AVFoundation.AVCaptureOutput
 import platform.AVFoundation.AVCaptureSession
 import platform.AVFoundation.AVCaptureVideoDataOutput
 import platform.AVFoundation.AVCaptureVideoDataOutputSampleBufferDelegateProtocol
+import platform.AVFoundation.AVCaptureVideoPreviewLayer
+import platform.AVFoundation.AVLayerVideoGravityResizeAspectFill
 import platform.AVFoundation.AVMediaTypeVideo
 import platform.AVFoundation.authorizationStatusForMediaType
 import platform.AVFoundation.hasTorch
@@ -77,6 +79,16 @@ actual fun CameraPermissionHandler(
     }
 }
 
+object SharedCameraSession {
+    val captureSession = AVCaptureSession()
+
+    val previewLayer = AVCaptureVideoPreviewLayer(session = captureSession).apply {
+        videoGravity = AVLayerVideoGravityResizeAspectFill
+    }
+
+    var activeSubscribers = 0
+}
+
 actual class CameraScanViewModel actual constructor(
     val onBarcodesScanned: (List<String>) -> Unit
 ) : ViewModel() {
@@ -89,7 +101,8 @@ actual class CameraScanViewModel actual constructor(
     private val _isFlashOn = MutableStateFlow(false)
     actual val isFlashOn: StateFlow<Boolean> = _isFlashOn.asStateFlow()
 
-    val captureSession = AVCaptureSession()
+    val captureSession: AVCaptureSession
+        get() = SharedCameraSession.captureSession
 
     @OptIn(ExperimentalForeignApi::class)
     private val cameraDelegate =
@@ -130,24 +143,36 @@ actual class CameraScanViewModel actual constructor(
         surfaceProvider: Any?
     ) {
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) {
+            SharedCameraSession.activeSubscribers++
+
+            if (captureSession.inputs.isNotEmpty()) {
+                val videoOutput = captureSession.outputs.firstOrNull() as? AVCaptureVideoDataOutput
+                videoOutput?.setSampleBufferDelegate(cameraDelegate, cameraQueue)
+                if (!captureSession.running) {
+                    captureSession.startRunning()
+                }
+                return@dispatch_async
+            }
+
             captureSession.beginConfiguration()
 
             val device = AVCaptureDevice.defaultDeviceWithMediaType(AVMediaTypeVideo)
             if (device == null) {
+                SharedCameraSession.activeSubscribers--
                 println("Error: No video device available.")
                 return@dispatch_async
             }
 
             val input = AVCaptureDeviceInput.deviceInputWithDevice(device, null)
             if (input == null) {
-                println("Error: Could not create input from device.")
+                SharedCameraSession.activeSubscribers--
                 return@dispatch_async
             }
 
             if (captureSession.canAddInput(input))
                 captureSession.addInput(input)
             else {
-                println("Error: Cannot add input to session.")
+                SharedCameraSession.activeSubscribers--
                 return@dispatch_async
             }
 
@@ -163,13 +188,23 @@ actual class CameraScanViewModel actual constructor(
             if (captureSession.canAddOutput(videoOutput))
                 captureSession.addOutput(videoOutput)
             else {
-                println("Error: Cannot add output to session.")
+                SharedCameraSession.activeSubscribers--
                 return@dispatch_async
             }
 
             captureSession.commitConfiguration()
             captureSession.startRunning()
             println("Camera Session Started.")
+        }
+    }
+
+    fun stopCamera() {
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) {
+            SharedCameraSession.activeSubscribers--
+            if (SharedCameraSession.activeSubscribers <= 0) {
+                SharedCameraSession.activeSubscribers = 0
+                captureSession.stopRunning()
+            }
         }
     }
 
