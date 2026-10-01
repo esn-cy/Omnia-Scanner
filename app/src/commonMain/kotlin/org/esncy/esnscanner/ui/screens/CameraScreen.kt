@@ -1,5 +1,9 @@
 package org.esncy.esnscanner.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,12 +19,16 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -33,8 +41,8 @@ import androidx.compose.ui.unit.min
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.esncy.esnscanner.models.CameraPermissionHandler
 import org.esncy.esnscanner.models.CameraScanViewModel
+import org.esncy.esnscanner.models.ScanUIState
 import org.esncy.esnscanner.models.ScanViewModel
-import org.esncy.esnscanner.models.StatusUIState
 import org.esncy.esnscanner.models.StatusViewModel
 import org.esncy.esnscanner.resources.common.Res
 import org.esncy.esnscanner.resources.common.flash_off_filled
@@ -60,8 +68,8 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 fun <T> CameraScreen(
     viewModel: ScanViewModel<T>,
-    TopBox: @Composable (uiState: T, modifier: Modifier) -> Unit,
-    BottomBox: @Composable (uiState: T, modifier: Modifier) -> Unit,
+    TopBox: @Composable (uiState: ScanUIState<T>, modifier: Modifier) -> Unit,
+    BottomBox: @Composable (uiState: ScanUIState<T>, modifier: Modifier) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val cameraViewModel = viewModel {
@@ -143,8 +151,8 @@ fun <T> CameraScreen(
                         .weight(1f)
                 )
 
-                if (uiState is StatusUIState.AwaitingInput) {
-                    val currentState = uiState as StatusUIState.AwaitingInput
+                if (uiState is ScanUIState.AwaitingConfirmation) {
+                    val currentState = uiState as ScanUIState.AwaitingConfirmation
                     AlertDialog(
                         icon = {
                             Icon(

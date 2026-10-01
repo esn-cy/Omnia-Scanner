@@ -11,12 +11,7 @@ import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.exceptions.ConfigurationException
 
-sealed interface AddUIState {
-    data object Idle : AddUIState
-    data object Loading : AddUIState
-    data class Success(val result: AddResult, val lastScan: String) : AddUIState
-    data class Error(val message: String, val lastScan: String) : AddUIState
-}
+typealias AddUIState = ScanUIState<AddResult>
 
 data class AddResult(
     var cardNumber: String,
@@ -26,7 +21,7 @@ data class AddResult(
 class AddViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
-) : ViewModel(), ScanViewModel<AddUIState> {
+) : ViewModel(), ScanViewModel<AddResult> {
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
@@ -34,24 +29,24 @@ class AddViewModel(
             settingsDataFlow = settingsDataFlow
         )
 
-    private val _state = MutableStateFlow<AddUIState>(AddUIState.Idle)
+    private val _state = MutableStateFlow<AddUIState>(ScanUIState.Idle)
     override val state = _state.asStateFlow()
 
     override fun onScan(scannedString: String) {
-        if (_state.value is AddUIState.Loading) return
+        if (_state.value is ScanUIState.Loading) return
 
         val trace = Firebase.Trace("scan_card_duration")
         trace.start()
 
         val lastScan =
-            if (_state.value is AddUIState.Success) (_state.value as AddUIState.Success).lastScan else if (_state.value is AddUIState.Error) (_state.value as AddUIState.Error).lastScan else null
+            if (_state.value is ScanUIState.Success) (_state.value as ScanUIState.Success).lastScan else if (_state.value is ScanUIState.Error) (_state.value as ScanUIState.Error).lastScan else null
         if (lastScan == scannedString) return
 
-        _state.value = AddUIState.Loading
+        _state.value = ScanUIState.Loading
 
         val (type, identifier) = ScanTypes.getType(scannedString)
         if (type != ScanTypes.ESNcard || identifier == null) {
-            _state.value = AddUIState.Error("Invalid", scannedString)
+            _state.value = ScanUIState.Error("Invalid", scannedString)
             return
         }
 
@@ -59,18 +54,18 @@ class AddViewModel(
             val addResponse = try {
                 apiService.addCard(identifier)
             } catch (e: ConfigurationException) {
-                _state.value = AddUIState.Error(e.message, "")
+                _state.value = ScanUIState.Error(e.message, "")
                 return@launch
             }
             if (addResponse == null) {
-                _state.value = AddUIState.Error("Unknown Error", scannedString)
+                _state.value = ScanUIState.Error("Unknown Error", scannedString)
                 return@launch
             }
             if (addResponse.status == "error") {
-                _state.value = AddUIState.Error(addResponse.message, scannedString)
+                _state.value = ScanUIState.Error(addResponse.message, scannedString)
                 return@launch
             }
-            _state.value = AddUIState.Success(
+            _state.value = ScanUIState.Success(
                 AddResult(
                     identifier,
                     "Success"
@@ -78,5 +73,9 @@ class AddViewModel(
             )
             trace.stop()
         }
+    }
+
+    override fun reset() {
+        _state.value = ScanUIState.Idle
     }
 }

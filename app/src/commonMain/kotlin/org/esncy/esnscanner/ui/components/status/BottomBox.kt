@@ -12,14 +12,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.esncy.esnscanner.models.ScanUIState
 import org.esncy.esnscanner.models.StatusUIState
 import org.esncy.esnscanner.ui.theme.statusColorScheme
 
 @Composable
 fun StatusBottomBox(uiState: StatusUIState, modifier: Modifier) {
     val backgroundColor = when (uiState) {
-        is StatusUIState.Success -> MaterialTheme.statusColorScheme.successContainer
-        is StatusUIState.Error -> MaterialTheme.colorScheme.errorContainer
+        is ScanUIState.Success -> MaterialTheme.statusColorScheme.successContainer
+        is ScanUIState.Error -> MaterialTheme.colorScheme.errorContainer
         else -> MaterialTheme.colorScheme.surfaceContainer
     }
     Box(
@@ -29,16 +30,16 @@ fun StatusBottomBox(uiState: StatusUIState, modifier: Modifier) {
         contentAlignment = Alignment.Center
     ) {
         val text = when (uiState) {
-            is StatusUIState.Success -> uiState.result.status
-            is StatusUIState.Error -> uiState.message
-            is StatusUIState.Loading -> "LOADING..."
-            is StatusUIState.Idle -> "Point camera at a barcode"
-            is StatusUIState.AwaitingInput -> "Check open dialog"
+            is ScanUIState.Success -> uiState.result.status
+            is ScanUIState.Error -> uiState.message
+            is ScanUIState.Loading -> "LOADING..."
+            is ScanUIState.Idle -> "Point camera at a barcode"
+            is ScanUIState.AwaitingConfirmation -> "Check open dialog"
         }
 
         val color = when (uiState) {
-            is StatusUIState.Success -> MaterialTheme.statusColorScheme.onSuccessContainer
-            is StatusUIState.Error -> MaterialTheme.colorScheme.onErrorContainer
+            is ScanUIState.Success -> MaterialTheme.statusColorScheme.onSuccessContainer
+            is ScanUIState.Error -> MaterialTheme.colorScheme.onErrorContainer
             else -> MaterialTheme.colorScheme.onSurface
         }
         Text(

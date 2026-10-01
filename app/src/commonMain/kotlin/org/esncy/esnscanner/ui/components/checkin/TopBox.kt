@@ -38,6 +38,7 @@ import org.esncy.esnscanner.getPlatformContext
 import org.esncy.esnscanner.models.CheckInUIState
 import org.esncy.esnscanner.models.GuestCheckInResult
 import org.esncy.esnscanner.models.PassCheckInResult
+import org.esncy.esnscanner.models.ScanUIState
 import org.esncy.esnscanner.ui.theme.ESNCyan
 import org.esncy.esnscanner.ui.theme.ESNDarkBlue
 import org.esncy.esnscanner.ui.theme.statusColorScheme
@@ -63,7 +64,7 @@ fun CheckInTopBox(
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(16.dp)
     ) {
-        if (uiState is CheckInUIState.Success) {
+        if (uiState is ScanUIState.Success) {
             Row(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
@@ -132,7 +133,7 @@ fun CheckInTopBox(
                 }
             }
         }
-        if (uiState is CheckInUIState.Loading) {
+        if (uiState is ScanUIState.Loading) {
             CircularProgressIndicator(
                 modifier = Modifier
                     .fillMaxSize(0.25f)

@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.esncy.esnscanner.models.AddUIState
+import org.esncy.esnscanner.models.ScanUIState
 import org.esncy.esnscanner.ui.theme.ESNCyan
 import org.esncy.esnscanner.ui.theme.ESNDarkBlue
 
@@ -24,7 +25,7 @@ fun AddTopBox(uiState: AddUIState, modifier: Modifier) {
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(16.dp)
     ) {
-        if (uiState is AddUIState.Success) {
+        if (uiState is ScanUIState.Success) {
             Text(
                 modifier = Modifier.align(Alignment.Center),
                 text = uiState.result.cardNumber,
@@ -33,7 +34,7 @@ fun AddTopBox(uiState: AddUIState, modifier: Modifier) {
                 fontSize = 24.sp
             )
         }
-        if (uiState is AddUIState.Loading) {
+        if (uiState is ScanUIState.Loading) {
             CircularProgressIndicator(
                 modifier = Modifier
                     .fillMaxSize(0.25f)

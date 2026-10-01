@@ -28,12 +28,7 @@ import org.esncy.esnscanner.resources.common.Res
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
-sealed interface CheckInUIState {
-    data object Idle : CheckInUIState
-    data object Loading : CheckInUIState
-    data class Success(val result: CheckInResult, val lastScan: String) : CheckInUIState
-    data class Error(val message: String, val lastScan: String) : CheckInUIState
-}
+typealias CheckInUIState = ScanUIState<CheckInResult>
 
 interface CheckInResult {
     var identifier: String
@@ -67,7 +62,7 @@ data class GuestCheckInResult(
 class CheckInViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
-) : ViewModel(), ScanViewModel<CheckInUIState> {
+) : ViewModel(), ScanViewModel<CheckInResult> {
     val settings: Settings?
         get() = settingsDataFlow.value
 
@@ -88,23 +83,23 @@ class CheckInViewModel(
         }
     }
 
-    private val _state = MutableStateFlow<CheckInUIState>(CheckInUIState.Idle)
+    private val _state = MutableStateFlow<CheckInUIState>(ScanUIState.Idle)
     override val state = _state.asStateFlow()
 
     @OptIn(ExperimentalTime::class)
     override fun onScan(scannedString: String) {
-        if (_state.value is CheckInUIState.Loading) return
+        if (_state.value is ScanUIState.Loading) return
 
         val lastScan =
-            if (_state.value is CheckInUIState.Success) (_state.value as CheckInUIState.Success).lastScan else if (_state.value is CheckInUIState.Error) (_state.value as CheckInUIState.Error).lastScan else null
+            if (_state.value is ScanUIState.Success) (_state.value as ScanUIState.Success).lastScan else if (_state.value is ScanUIState.Error) (_state.value as ScanUIState.Error).lastScan else null
         if (lastScan == scannedString) return
 
-        _state.value = CheckInUIState.Loading
+        _state.value = ScanUIState.Loading
 
         val (type, identifier) = ScanTypes.getType(scannedString)
 
         if (identifier == null || type == null) {
-            _state.value = CheckInUIState.Error("Invalid", scannedString)
+            _state.value = ScanUIState.Error("Invalid", scannedString)
             return
         }
 
@@ -119,13 +114,13 @@ class CheckInViewModel(
                 if (type == ScanTypes.ESNcard) {
                     null
                 } else {
-                    _state.value = CheckInUIState.Error(e.message, scannedString)
+                    _state.value = ScanUIState.Error(e.message, scannedString)
                     return@launch
                 }
             }
 
             if (localInfo?.name == "BLACKLISTED" && localInfo.surname == "BLACKLISTED") {
-                _state.value = CheckInUIState.Error("Blacklisted", identifier)
+                _state.value = ScanUIState.Error("Blacklisted", identifier)
                 return@launch
             }
 
@@ -223,13 +218,13 @@ class CheckInViewModel(
 
                 ScanTypes.FreePass -> {
                     if (localInfo == null) {
-                        _state.value = CheckInUIState.Error("Local Data Unavailable", scannedString)
+                        _state.value = ScanUIState.Error("Local Data Unavailable", scannedString)
                         return@launch
                     }
 
                     val local = localInfo as? LocalPassResponse
                     if (local == null) {
-                        _state.value = CheckInUIState.Error("Invalid Data", scannedString)
+                        _state.value = ScanUIState.Error("Invalid Data", scannedString)
                         return@launch
                     }
 
@@ -284,13 +279,13 @@ class CheckInViewModel(
 
                 ScanTypes.GuestPass -> {
                     if (localInfo == null) {
-                        _state.value = CheckInUIState.Error("Local Data Unavailable", scannedString)
+                        _state.value = ScanUIState.Error("Local Data Unavailable", scannedString)
                         return@launch
                     }
 
                     val local = localInfo as? LocalGuestResponse
                     if (local == null) {
-                        _state.value = CheckInUIState.Error("Invalid Data", scannedString)
+                        _state.value = ScanUIState.Error("Invalid Data", scannedString)
                         return@launch
                     }
 
@@ -320,13 +315,17 @@ class CheckInViewModel(
                 }
             }
 
-            _state.value = CheckInUIState.Success(
+            _state.value = ScanUIState.Success(
                 scanResult, scannedString
             )
         }
     }
 
     fun onError(error: String) {
-        _state.value = CheckInUIState.Error(error, "")
+        _state.value = ScanUIState.Error(error, "")
+    }
+
+    override fun reset() {
+        _state.value = ScanUIState.Idle
     }
 }

@@ -2,9 +2,24 @@ package org.esncy.esnscanner.models
 
 import kotlinx.coroutines.flow.StateFlow
 
+sealed interface ScanUIState<out T> {
+    data object Idle : ScanUIState<Nothing>
+    data object Loading : ScanUIState<Nothing>
+    data class AwaitingConfirmation(
+        val identifier: String,
+        val title: String,
+        val body: String,
+        val lastScan: String
+    ) : ScanUIState<Nothing>
+
+    data class Success<out T>(val result: T, val lastScan: String) : ScanUIState<T>
+    data class Error(val message: String, val lastScan: String) : ScanUIState<Nothing>
+}
+
 interface ScanViewModel<T> {
-    val state: StateFlow<T>
+    val state: StateFlow<ScanUIState<T>>
     fun onScan(scannedString: String)
+    fun reset()
 }
 
 enum class ScanTypes(
@@ -17,16 +32,18 @@ enum class ScanTypes(
 
     companion object {
         fun getType(scannedString: String): Pair<ScanTypes?, String?> {
-            for (type in entries.filter { it.exactMatchRequired }) {
-                if (type.regex.matches(scannedString)) {
+            for (type in entries) {
+                if (type.exactMatchRequired && type.regex.matches(scannedString)) {
                     return Pair(type, scannedString)
                 }
             }
 
-            for (type in entries.filter { !it.exactMatchRequired }) {
-                val match = type.regex.find(scannedString)
-                if (match != null) {
-                    return Pair(type, match.value)
+            for (type in entries) {
+                if (!type.exactMatchRequired) {
+                    val match = type.regex.find(scannedString)
+                    if (match != null) {
+                        return Pair(type, match.value)
+                    }
                 }
             }
 

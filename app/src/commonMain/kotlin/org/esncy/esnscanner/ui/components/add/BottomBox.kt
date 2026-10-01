@@ -13,15 +13,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.esncy.esnscanner.models.AddUIState
+import org.esncy.esnscanner.models.ScanUIState
 import org.esncy.esnscanner.ui.theme.statusColorScheme
 
 @Composable
 fun AddBottomBox(uiState: AddUIState, modifier: Modifier) {
     val backgroundColor = when (uiState) {
-        is AddUIState.Success -> MaterialTheme.statusColorScheme.successContainer
-        is AddUIState.Error -> MaterialTheme.colorScheme.errorContainer
-        is AddUIState.Loading -> MaterialTheme.colorScheme.surfaceContainer
-        is AddUIState.Idle -> MaterialTheme.colorScheme.surfaceContainer
+        is ScanUIState.Success -> MaterialTheme.statusColorScheme.successContainer
+        is ScanUIState.Error -> MaterialTheme.colorScheme.errorContainer
+        is ScanUIState.Loading -> MaterialTheme.colorScheme.surfaceContainer
+        is ScanUIState.Idle -> MaterialTheme.colorScheme.surfaceContainer
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
     Box(
         modifier = modifier
@@ -30,17 +32,19 @@ fun AddBottomBox(uiState: AddUIState, modifier: Modifier) {
         contentAlignment = Alignment.Center
     ) {
         val text = when (uiState) {
-            is AddUIState.Success -> uiState.result.status
-            is AddUIState.Error -> uiState.message
-            is AddUIState.Loading -> "LOADING..."
-            is AddUIState.Idle -> "Point camera at a barcode"
+            is ScanUIState.Success -> uiState.result.status
+            is ScanUIState.Error -> uiState.message
+            is ScanUIState.Loading -> "LOADING..."
+            is ScanUIState.Idle -> "Point camera at a barcode"
+            else -> ""
         }
 
         val color = when (uiState) {
-            is AddUIState.Success -> MaterialTheme.statusColorScheme.onSuccessContainer
-            is AddUIState.Error -> MaterialTheme.colorScheme.onErrorContainer
-            is AddUIState.Loading -> MaterialTheme.colorScheme.onSurface
-            is AddUIState.Idle -> MaterialTheme.colorScheme.onSurface
+            is ScanUIState.Success -> MaterialTheme.statusColorScheme.onSuccessContainer
+            is ScanUIState.Error -> MaterialTheme.colorScheme.onErrorContainer
+            is ScanUIState.Loading -> MaterialTheme.colorScheme.onSurface
+            is ScanUIState.Idle -> MaterialTheme.colorScheme.onSurface
+            else -> MaterialTheme.colorScheme.onSurface
         }
         Text(
             text = text,

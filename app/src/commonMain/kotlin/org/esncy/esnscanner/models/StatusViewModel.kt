@@ -10,18 +10,7 @@ import org.esncy.esnscanner.data.APIService
 import org.esncy.esnscanner.data.KtorClients
 import org.esncy.esnscanner.exceptions.ConfigurationException
 
-sealed interface StatusUIState {
-    data object Idle : StatusUIState
-    data object Loading : StatusUIState
-    data class AwaitingInput(
-        val identifier: String,
-        val lastScan: String,
-        val title: String,
-        val body: String
-    ) : StatusUIState
-    data class Success(val result: StatusResult, val lastScan: String) : StatusUIState
-    data class Error(val message: String, val lastScan: String) : StatusUIState
-}
+typealias StatusUIState = ScanUIState<StatusResult>
 
 data class StatusResult(
     var cardNumber: String,
@@ -39,7 +28,7 @@ class StatusViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     val status: Statuses,
     private val clients: KtorClients
-) : ViewModel(), ScanViewModel<StatusUIState> {
+) : ViewModel(), ScanViewModel<StatusResult> {
     private val apiService: APIService
         get() = APIService(
             publicClient = clients.publicClient,
@@ -47,49 +36,49 @@ class StatusViewModel(
             settingsDataFlow = settingsDataFlow
         )
 
-    private val _state = MutableStateFlow<StatusUIState>(StatusUIState.Idle)
+    private val _state = MutableStateFlow<StatusUIState>(ScanUIState.Idle)
     override val state = _state.asStateFlow()
 
     override fun onScan(scannedString: String) {
-        if (_state.value is StatusUIState.Loading) return
+        if (_state.value is ScanUIState.Loading) return
 
         val lastScan =
-            if (_state.value is StatusUIState.Success) (_state.value as StatusUIState.Success).lastScan else if (_state.value is StatusUIState.Error) (_state.value as StatusUIState.Error).lastScan else null
+            if (_state.value is ScanUIState.Success) (_state.value as ScanUIState.Success).lastScan else if (_state.value is ScanUIState.Error) (_state.value as ScanUIState.Error).lastScan else null
         if (lastScan == scannedString) return
 
-        _state.value = StatusUIState.Loading
+        _state.value = ScanUIState.Loading
 
         val (type, identifier) = ScanTypes.getType(scannedString)
         when (type) {
             ScanTypes.ESNcard, ScanTypes.FreePass -> {
                 if (identifier == null) {
-                    _state.value = StatusUIState.Error("Invalid", scannedString)
+                    _state.value = ScanUIState.Error("Invalid", scannedString)
                     return
                 }
             }
 
             else -> {
-                _state.value = StatusUIState.Error("Invalid", scannedString)
+                _state.value = ScanUIState.Error("Invalid", scannedString)
                 return
             }
         }
 
         when (status) {
             Statuses.Paid -> {
-                _state.value = StatusUIState.AwaitingInput(
-                    identifier,
-                    scannedString,
-                    "ESNcard Assignment Warning",
-                    "You are about to assign an ESNcard to a person that hasn't paid online."
+                _state.value = ScanUIState.AwaitingConfirmation(
+                    identifier = identifier,
+                    title = "ESNcard Assignment Warning",
+                    body = "You are about to assign an ESNcard to a person that hasn't paid online.",
+                    lastScan = scannedString
                 )
             }
 
             Statuses.Blacklisted -> {
-                _state.value = StatusUIState.AwaitingInput(
-                    identifier,
-                    scannedString,
-                    "Blacklist Warning",
-                    "You are about to blacklist a pass."
+                _state.value = ScanUIState.AwaitingConfirmation(
+                    identifier = identifier,
+                    title = "Blacklist Warning",
+                    body = "You are about to blacklist a pass.",
+                    lastScan = scannedString
                 )
             }
 
@@ -105,18 +94,18 @@ class StatusViewModel(
             val statusResponse = try {
                 apiService.updateStatus(identifier, status.name)
             } catch (e: ConfigurationException) {
-                _state.value = StatusUIState.Error(e.message, "")
+                _state.value = ScanUIState.Error(e.message, "")
                 return@launch
             }
             if (statusResponse == null) {
-                _state.value = StatusUIState.Error("Unknown Error", lastScan)
+                _state.value = ScanUIState.Error("Unknown Error", lastScan)
                 return@launch
             }
             if (statusResponse.status == "error") {
-                _state.value = StatusUIState.Error(statusResponse.message, lastScan)
+                _state.value = ScanUIState.Error(statusResponse.message, lastScan)
                 return@launch
             }
-            _state.value = StatusUIState.Success(
+            _state.value = ScanUIState.Success(
                 StatusResult(
                     identifier,
                     "Success"
@@ -125,7 +114,7 @@ class StatusViewModel(
         }
     }
 
-    fun reset() {
-        _state.value = StatusUIState.Idle
+    override fun reset() {
+        _state.value = ScanUIState.Idle
     }
 }
