@@ -30,11 +30,11 @@ import org.esncy.esnscanner.models.SettingsUIState
 import org.esncy.esnscanner.models.SettingsViewModel
 import org.esncy.esnscanner.models.TokenUIState
 import org.esncy.esnscanner.models.TokenViewModel
-import org.esncy.esnscanner.resources.app.Res
-import org.esncy.esnscanner.resources.app.account_outlined
-import org.esncy.esnscanner.resources.app.report_outlined
-import org.esncy.esnscanner.resources.app.settings_outlined
-import org.esncy.esnscanner.resources.app.warning_outlined
+import org.esncy.esnscanner.resources.common.Res
+import org.esncy.esnscanner.resources.common.account_outlined
+import org.esncy.esnscanner.resources.common.report_outlined
+import org.esncy.esnscanner.resources.common.settings_outlined
+import org.esncy.esnscanner.resources.common.warning_outlined
 import org.esncy.esnscanner.ui.theme.statusColorScheme
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.vectorResource

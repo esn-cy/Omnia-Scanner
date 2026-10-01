@@ -5,8 +5,6 @@ import org.esncy.esnscanner.resources.common.add_card_filled
 import org.esncy.esnscanner.resources.common.add_card_outlined
 import org.esncy.esnscanner.resources.common.block_filled
 import org.esncy.esnscanner.resources.common.block_outlined
-import org.esncy.esnscanner.resources.common.camera_filled
-import org.esncy.esnscanner.resources.common.camera_outlined
 import org.esncy.esnscanner.resources.common.contract_edit_filled
 import org.esncy.esnscanner.resources.common.contract_edit_outlined
 import org.esncy.esnscanner.resources.common.edit_filled
@@ -15,6 +13,7 @@ import org.esncy.esnscanner.resources.common.hand_package_filled
 import org.esncy.esnscanner.resources.common.hand_package_outlined
 import org.esncy.esnscanner.resources.common.home_filled
 import org.esncy.esnscanner.resources.common.home_outlined
+import org.esncy.esnscanner.resources.common.login
 import org.esncy.esnscanner.resources.common.paid_filled
 import org.esncy.esnscanner.resources.common.paid_outlined
 import org.esncy.esnscanner.resources.common.settings_filled
@@ -41,12 +40,12 @@ enum class Destinations(
             contentDescription = "Navigate to Home Screen"
         )
     ),
-    Scan(
+    CheckIn(
         spec = Destination(
-            route = "scan",
-            icons = Pair(Res.drawable.camera_outlined, Res.drawable.camera_filled),
-            label = "Scan",
-            contentDescription = "Navigate to Scan Card Screen",
+            route = "checkIn",
+            icons = Pair(Res.drawable.login, Res.drawable.login),
+            label = "Check In",
+            contentDescription = "Navigate to Check In Screen",
             enabledCondition = "oneOnline",
             permission = "scan cards"
         )

@@ -67,7 +67,7 @@ data class GuestCheckInResult(
 class CheckInViewModel(
     private val settingsDataFlow: StateFlow<Settings?>,
     private val clients: KtorClients
-) : ViewModel(), CameraViewModel<CheckInUIState> {
+) : ViewModel(), ScanViewModel<CheckInUIState> {
     val settings: Settings?
         get() = settingsDataFlow.value
 
