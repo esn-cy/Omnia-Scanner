@@ -86,6 +86,23 @@ fun <T> CameraScreen(
     val isFlashOn by cameraViewModel.isFlashOn.collectAsState()
 
     if (isPermissionGranted) {
+        val resetAnimatable = remember { Animatable(1f) }
+
+        LaunchedEffect(uiState) {
+            if (uiState is ScanUIState.Success || uiState is ScanUIState.Error) {
+                resetAnimatable.snapTo(1f)
+
+                resetAnimatable.animateTo(
+                    targetValue = 0f,
+                    animationSpec = tween(durationMillis = 15000, easing = LinearEasing)
+                )
+
+                viewModel.reset()
+            } else {
+                resetAnimatable.snapTo(1f)
+            }
+        }
+
         cameraViewModel.onPermissionResult(true)
         Box(
             modifier = Modifier.fillMaxSize()
@@ -141,6 +158,20 @@ fun <T> CameraScreen(
                                 ),
                                 shape = RoundedCornerShape(16.dp)
                             )
+                    )
+                }
+
+                AnimatedVisibility(visible = uiState is ScanUIState.Success || uiState is ScanUIState.Error) {
+                    LinearProgressIndicator(
+                        progress = { resetAnimatable.value },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(4.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                        strokeCap = ProgressIndicatorDefaults.LinearStrokeCap,
+                        drawStopIndicator = {},
+                        gapSize = 0.dp
                     )
                 }
 
