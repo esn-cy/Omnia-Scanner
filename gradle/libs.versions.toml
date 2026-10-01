@@ -6,8 +6,8 @@ minAndroid = "26"
 minIOS = "15.5"
 targetAndroid = "37"
 
-versionCode = "28"
-versionName = "3.0.0"
+versionCode = "29"
+versionName = "3.0.1"
 
 ios-mlkit = "9.0.2"
 ios-firebase = "12.19.0"

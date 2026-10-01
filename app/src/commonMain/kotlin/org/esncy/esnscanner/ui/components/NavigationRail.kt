@@ -51,12 +51,15 @@ fun NavigationRail(
             NavigationRail(contentColor = Color.Transparent) {
                 for (destination in Destinations.entries) {
                     if (destination.spec.permission != null && destination.spec.enabledCondition == "isLocalOnline") {
-                        val userPermissions =
-                            (tokenState as? TokenUIState.LoggedIn)?.token?.permissions
-                        if (userPermissions != null) {
-                            if (!userPermissions.contains(destination.spec.permission))
-                                continue
+                        if (tokenState !is TokenUIState.LoggedIn) {
+                            continue
                         }
+
+                        val userPermissions =
+                            (tokenState as TokenUIState.LoggedIn).token.permissions
+
+                        if (!userPermissions.contains(destination.spec.permission))
+                            continue
                     }
 
                     val isEnabled = when (onlineState) {
