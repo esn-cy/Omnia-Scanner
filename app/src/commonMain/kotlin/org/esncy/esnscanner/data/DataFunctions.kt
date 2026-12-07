@@ -38,9 +38,9 @@ fun getIssuingSection(
     if (internationalSection == settings?.localSectionCode) {
         issuingSection = settings.localSectionName ?: "This Section"
     } else {
-        for (section in sections) {
-            if (section.code == internationalSection) {
-                issuingSection = section.name
+        for ((code, name) in sections) {
+            if (code == internationalSection) {
+                issuingSection = name
                 break
             }
         }

@@ -19,7 +19,13 @@ kotlin {
 
     android {
         namespace = libs.versions.packageName.get() + ".app"
-        compileSdk = libs.versions.targetAndroid.get().toInt()
+        compileSdk {
+            version = release(libs.versions.targetAndroid.get().toInt()) {
+                if (libs.versions.targetAndroidMinor.get().isNotEmpty()) {
+                    minorApiLevel = libs.versions.targetAndroidMinor.get().toInt()
+                }
+            }
+        }
         minSdk = libs.versions.minAndroid.get().toInt()
 
         withJava()
@@ -42,6 +48,7 @@ kotlin {
     }
 
     swiftPMDependencies {
+        iosMinimumDeploymentTarget.set(libs.versions.minIOS.get())
         swiftPackage(
             url = "https://github.com/firebase/firebase-ios-sdk",
             version = libs.versions.ios.firebase.get(),

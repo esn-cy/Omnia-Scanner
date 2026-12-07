@@ -48,7 +48,7 @@ class StatusViewModel(
 
         _state.value = ScanUIState.Loading
 
-        val (type, identifier) = ScanTypes.getType(scannedString)
+        val [type, identifier] = ScanTypes.getType(scannedString)
         when (type) {
             ScanTypes.ESNcard, ScanTypes.FreePass -> {
                 if (identifier == null) {

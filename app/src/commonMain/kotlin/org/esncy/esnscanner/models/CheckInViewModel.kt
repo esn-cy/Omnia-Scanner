@@ -26,7 +26,6 @@ import org.esncy.esnscanner.data.getOptionalDate
 import org.esncy.esnscanner.exceptions.ConfigurationException
 import org.esncy.esnscanner.resources.common.Res
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 typealias CheckInUIState = ScanUIState<CheckInResult>
 
@@ -86,7 +85,6 @@ class CheckInViewModel(
     private val _state = MutableStateFlow<CheckInUIState>(ScanUIState.Idle)
     override val state = _state.asStateFlow()
 
-    @OptIn(ExperimentalTime::class)
     override fun onScan(scannedString: String) {
         if (_state.value is ScanUIState.Loading) return
 
@@ -96,7 +94,7 @@ class CheckInViewModel(
 
         _state.value = ScanUIState.Loading
 
-        val (type, identifier) = ScanTypes.getType(scannedString)
+        val [type, identifier] = ScanTypes.getType(scannedString)
 
         if (identifier == null || type == null) {
             _state.value = ScanUIState.Error("Invalid", scannedString)

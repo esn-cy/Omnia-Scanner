@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -64,7 +63,6 @@ import org.jetbrains.compose.resources.vectorResource
  * @param BottomBox A composable lambda for the content to be displayed below the scanner view.
  * @param modifier The modifier to be applied to the layout.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> CameraScreen(
     viewModel: ScanViewModel<T>,

@@ -13,7 +13,13 @@ plugins {
 
 android {
     namespace = libs.versions.packageName.get()
-    compileSdk = libs.versions.targetAndroid.get().toInt()
+    compileSdk {
+        version = release(libs.versions.targetAndroid.get().toInt()) {
+            if (libs.versions.targetAndroidMinor.get().isNotEmpty()) {
+                minorApiLevel = libs.versions.targetAndroidMinor.get().toInt()
+            }
+        }
+    }
     ndkVersion = "30.0.14904198"
 
     defaultConfig {
@@ -28,6 +34,7 @@ android {
 
     buildTypes {
         release {
+            optimization.enable = true
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

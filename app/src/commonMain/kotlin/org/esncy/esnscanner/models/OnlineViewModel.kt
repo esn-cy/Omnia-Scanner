@@ -126,7 +126,7 @@ class OnlineViewModel(
                 Triple(localDef.await(), interDef.await(), dataDef.await())
             }
 
-            val (isLocalOnline, isInternationalOnline, isDatasetOnline) = results
+            val [isLocalOnline, isInternationalOnline, isDatasetOnline] = results
 
             val serviceStatus =
                 when (Triple(

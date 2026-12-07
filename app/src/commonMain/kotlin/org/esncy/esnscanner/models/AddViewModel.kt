@@ -44,7 +44,7 @@ class AddViewModel(
 
         _state.value = ScanUIState.Loading
 
-        val (type, identifier) = ScanTypes.getType(scannedString)
+        val [type, identifier] = ScanTypes.getType(scannedString)
         if (type != ScanTypes.ESNcard || identifier == null) {
             _state.value = ScanUIState.Error("Invalid", scannedString)
             return
